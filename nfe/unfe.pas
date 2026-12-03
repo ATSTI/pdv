@@ -1389,7 +1389,7 @@ begin
       SSLCryptLib           := TSSLCryptLib(cbCryptLib.ItemIndex);
       SSLHttpLib            := TSSLHttpLib(cbHttpLib.ItemIndex);
       SSLXmlSignLib         := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
-      cbSSLType.Enabled := (ACBrNFe2.Configuracoes.Geral.SSLHttpLib in [httpWinHttp, httpOpenSSL]);
+      //cbSSLType.Enabled := (ACBrNFe2.Configuracoes.Geral.SSLHttpLib in [httpWinHttp, httpOpenSSL]);
       AtualizaSSLLibsCombo;
     end;
   finally
@@ -3743,7 +3743,7 @@ var
   inf_add_prd, prd : String;
   nfe_itens_tottrib ,vu, valun ,vt, vUnTrib: String;
   ver_valor : Double;
-  IBSCBS: TIBSCBS;
+  IBSCBS: TCSTIBSCBS;
   //LcClassTrib: TcClassTrib;
   LCST      : TCSTIBSCBS;
   // Produto: TDetCollectionItem;
@@ -4869,7 +4869,7 @@ begin
         SSLCryptLib           := TSSLCryptLib(cbCryptLib.ItemIndex);
         SSLHttpLib            := TSSLHttpLib(cbHttpLib.ItemIndex);
         SSLXmlSignLib         := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
-        cbSSLType.Enabled := (ACBrNFe1.Configuracoes.Geral.SSLHttpLib in [httpWinHttp, httpOpenSSL]);
+        //cbSSLType.Enabled := (ACBrNFe1.Configuracoes.Geral.SSLHttpLib in [httpWinHttp, httpOpenSSL]);
         AtualizaSSLLibsCombo;
       end;
 
