@@ -24,9 +24,9 @@ object fNFe: TfNFe
     Height = 639
     Top = 0
     Width = 1069
-    ActivePage = Certificado
+    ActivePage = NFe
     Align = alClient
-    TabIndex = 2
+    TabIndex = 0
     TabOrder = 1
     object NFe: TTabSheet
       Caption = 'NFe'
@@ -2415,7 +2415,7 @@ object fNFe: TfNFe
           Height = 15
           Top = 14
           Width = 66
-          Caption = '31/03/2026'
+          Caption = '30/11/2026'
           Font.Color = clBlue
           Font.Style = [fsBold]
           ParentFont = False
@@ -5339,6 +5339,15 @@ object fNFe: TfNFe
           '------------------'
           'incluido  RoundABNT  na linha 4224'
           'IBSCBS.gIBSCBS.vIBS := RoundABNT((baseIBS_CBS*pIBS)/100,2); '
+          ''
+          'Onde tiver 19/08/2026'
+          ''
+          '            if(pCASTRIB = ''515001'')then begin'
+          '              IBSCBS.gIBSCBS.gCBS.vCBS := 0 ;'
+          '              IBSCBS.gIBSCBS.gCBS.gDif.pDif := 100; //pReducao;'
+          '              IBSCBS.gIBSCBS.gCBS.gDif.vDif := pA ;'
+          '              pRes := RoundABNT((baseIBS_CBS*pIBS)/100,2);'
+          '            end;'
         )
         TabOrder = 0
       end
@@ -5396,6 +5405,7 @@ object fNFe: TfNFe
     CasasDecimais.MaskAliquota = ',0.00'
     ACBrNFe = ACBrNFe1
     ExibeCampoFatura = False
+    LeiauteDANFE = ldReformaTributaria
     LarguraCodProd = 150
     AlternaCoresProdutos = True
     Left = 328

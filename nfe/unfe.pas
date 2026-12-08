@@ -450,9 +450,6 @@ pcnAuxiliar, ACBrNFe.Classes, pcnConversao, pcnConversaoNFe,
 pcnRetConsReciDFe,
 ACBrDFeConfiguracoes, ACBrDFeSSL, ACBrDFeOpenSSL, ACBrDFeUtil,
 ACBrNFeNotasFiscais, ACBrNFeConfiguracoes,ACBrDFe.Conversao,
-                                                               // Grids,
-
-
 ACBrUtil.Base, ACBrUtil.FilesIO, ACBrUtil.DateTime, ACBrUtil.Strings,
 ACBrUtil.XMLHTML;
 
@@ -3593,8 +3590,13 @@ begin
         //Dest.CNPJCPF := RemoveChar(Trim(dmPdv.qsClienteCNPJ.AsString));  manoel 29/07/2026
         Dest.CNPJCPF := Trim(dmPdv.qsClienteCNPJ.AsString);
       Dest.xNome             := Trim(dmPdv.qsClienteRAZAOSOCIAL.AsString);
-
       lblMsgSuframa.Caption := Trim(dmPdv.qsClienteSUFRAMA.AsString);
+      // 07/10/2026
+      if (Trim(dmPdv.qsClienteCODFISCAL.AsString) = '9') then
+      begin
+        vTipoFiscal := '9';
+      end;
+
       if (Length(Trim(dmPdv.qsClienteSUFRAMA.AsString)) = 9) then
       begin
         pSuframa  := Trim(dmPdv.qsClienteSUFRAMA.AsString);
@@ -3693,7 +3695,6 @@ begin
           end;
         end;
 
-
       end;
       //if (sClienteUF.AsString = 'EX') then
       //begin
@@ -3743,7 +3744,7 @@ var
   inf_add_prd, prd : String;
   nfe_itens_tottrib ,vu, valun ,vt, vUnTrib: String;
   ver_valor : Double;
-  IBSCBS: TIBSCBS;
+  IBSCBS: TCSTIBSCBS;
   //LcClassTrib: TcClassTrib;
   LCST      : TCSTIBSCBS;
   // Produto: TDetCollectionItem;
@@ -4309,12 +4310,12 @@ begin
 
 
             IBSCBS.gIBSCBS.gIBSUF.pIBSUF := RoundABNT(pIBS,2);
-
+            { 30/11/2026
             if(pSuframa <> '')then
             begin
               IBSCBS.gIBSCBS.gIBSUF.pIBSUF := 0;
             end;
-
+            }
             pVALORIBS:= (baseIBS_CBS*pIBS)/100;
             pA := ((100 - pReducao)/100);
             pA :=  (pA*(pIBS))/100;
@@ -4384,12 +4385,12 @@ begin
             end;
 
             IBSCBS.gIBSCBS.gCBS.pCBS := pCBS;
-
+           { 30/11/2026
             if( pSuframa <> '')then
             begin
               IBSCBS.gIBSCBS.gCBS.pCBS := 0;
             end;
-
+           }
             //  IBSCBS.gIBSCBS.gCBS.vCBS := ((baseIBS_CBS*pCBS)/100);
             pA :=  (pCBS)/100;
             pVALORCBS := RoundABNT((baseIBS_CBS)*(pA),2);
@@ -4425,7 +4426,7 @@ begin
               IBSCBS.gIBSCBS.gCBS.gDif.vDif := 136.65;
             end;
             }
-
+            {30/11/2026
             //antes dmPdv.cdsItensNFCFOP.AsString = '6109'
             if(pSuframa <> '')then
             begin
@@ -4436,7 +4437,6 @@ begin
                   IBSCBS.gIBSCBS.gTribRegular.CSTReg := LCST;
                 end;
               end;
-
               IBSCBS.gIBSCBS.gTribRegular.cClassTribReg:= '000001';
               IBSCBS.gIBSCBS.gTribRegular.pAliqEfetRegIBSUF := pIBS ;
               IBSCBS.gIBSCBS.gTribRegular.vTribRegIBSUF := pVALORIBS ;
@@ -4444,9 +4444,8 @@ begin
               IBSCBS.gIBSCBS.gTribRegular.vTribRegIBSMun := 0 ;
               IBSCBS.gIBSCBS.gTribRegular.pAliqEfetRegCBS:= pCBS;
               IBSCBS.gIBSCBS.gTribRegular.vTribRegCBS := pVALORCBS ;
-
             end;
-
+            }
 
           end;  //Fim da reforma
 
@@ -5855,7 +5854,7 @@ begin
         getCLi_Fornec();
         getPagamento ;
         ///
-        ide.indFinal := cfNao;
+        ide.indFinal := cfNao; // manoel 07/10/2026
         if (vTipoFiscal = '9') then
           ide.indFinal  := cfConsumidorFinal; //(cfNao, cfConsumidorFinal);
 
