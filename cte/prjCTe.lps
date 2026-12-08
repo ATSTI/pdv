@@ -22,19 +22,18 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uCtePrincipal"/>
         <IsVisibleTab Value="True"/>
-        <TopLine Value="2083"/>
-        <CursorPos Y="2093"/>
-        <ComponentState Value="1"/>
+        <TopLine Value="2089"/>
+        <CursorPos Y="2107"/>
         <UsageCount Value="200"/>
         <Bookmarks Count="8">
           <Item0 X="33" Y="1084" ID="4"/>
-          <Item1 X="3" Y="5470" ID="6"/>
-          <Item2 Y="2191" ID="9"/>
-          <Item3 X="17" Y="3098" ID="8"/>
-          <Item4 X="5" Y="3678" ID="3"/>
-          <Item5 X="40" Y="5206" ID="5"/>
+          <Item1 X="3" Y="5473" ID="6"/>
+          <Item2 Y="2194" ID="9"/>
+          <Item3 X="17" Y="3101" ID="8"/>
+          <Item4 X="5" Y="3681" ID="3"/>
+          <Item5 X="40" Y="5209" ID="5"/>
           <Item6 X="4" Y="1394" Left="1" Top="1391" ID="2"/>
-          <Item7 X="5" Y="3164" Left="1" Top="3145" ID="1"/>
+          <Item7 X="5" Y="3167" Left="1" Top="3148" ID="1"/>
         </Bookmarks>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -415,123 +414,123 @@
     <JumpHistory Count="30" HistoryIndex="29">
       <Position1>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3343" TopLine="3335"/>
+        <Caret Line="2133" Column="7" TopLine="2124"/>
       </Position1>
       <Position2>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3344" TopLine="3335"/>
+        <Caret Line="2138" Column="50" TopLine="2126"/>
       </Position2>
       <Position3>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3345" TopLine="3335"/>
+        <Caret Line="2149" TopLine="2137"/>
       </Position3>
       <Position4>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3346" TopLine="3335"/>
+        <Caret Line="2148" Column="21" TopLine="2140"/>
       </Position4>
       <Position5>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3347" TopLine="3335"/>
+        <Caret Line="7669" TopLine="7658"/>
       </Position5>
       <Position6>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3348" TopLine="3335"/>
+        <Caret Line="3408" TopLine="3397"/>
       </Position6>
       <Position7>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3349" TopLine="3344"/>
+        <Caret Line="3443" TopLine="3432"/>
       </Position7>
       <Position8>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3350" TopLine="3344"/>
+        <Caret Line="2093" TopLine="2082"/>
       </Position8>
       <Position9>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3351" TopLine="3344"/>
+        <Caret Line="3408" TopLine="3397"/>
       </Position9>
       <Position10>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3352" TopLine="3344"/>
+        <Caret Line="3443" TopLine="3432"/>
       </Position10>
       <Position11>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3353" TopLine="3344"/>
+        <Caret Line="3335" TopLine="3323"/>
       </Position11>
       <Position12>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3354" TopLine="3344"/>
+        <Caret Line="3444" TopLine="3434"/>
       </Position12>
       <Position13>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3355" TopLine="3344"/>
+        <Caret Line="6392" TopLine="6381"/>
       </Position13>
       <Position14>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3356" TopLine="3344"/>
+        <Caret Line="6393" TopLine="6381"/>
       </Position14>
       <Position15>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3357" TopLine="3344"/>
+        <Caret Line="6394" TopLine="6381"/>
       </Position15>
       <Position16>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3358" TopLine="3353"/>
+        <Caret Line="6395" TopLine="6381"/>
       </Position16>
       <Position17>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3359" TopLine="3353"/>
+        <Caret Line="6398" TopLine="6381"/>
       </Position17>
       <Position18>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3360" TopLine="3353"/>
+        <Caret Line="6402" TopLine="6384"/>
       </Position18>
       <Position19>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3361" TopLine="3353"/>
+        <Caret Line="6330" TopLine="6319"/>
       </Position19>
       <Position20>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3362" TopLine="3353"/>
+        <Caret Line="6413" TopLine="6402"/>
       </Position20>
       <Position21>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3364" TopLine="3353"/>
+        <Caret Line="6414" TopLine="6402"/>
       </Position21>
       <Position22>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3365" TopLine="3353"/>
+        <Caret Line="6415" TopLine="6402"/>
       </Position22>
       <Position23>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3403" Column="33" TopLine="3396"/>
+        <Caret Line="6416" TopLine="6402"/>
       </Position23>
       <Position24>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3370" Column="32" TopLine="3361"/>
+        <Caret Line="6417" TopLine="6402"/>
       </Position24>
       <Position25>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3404" Column="7" TopLine="3392"/>
+        <Caret Line="2093" TopLine="2082"/>
       </Position25>
       <Position26>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3405" TopLine="3395"/>
+        <Caret Line="2099" TopLine="2082"/>
       </Position26>
       <Position27>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3440" TopLine="3430"/>
+        <Caret Line="2100" TopLine="2082"/>
       </Position27>
       <Position28>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="6851" TopLine="6840"/>
+        <Caret Line="2102" TopLine="2084"/>
       </Position28>
       <Position29>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3405" TopLine="3396"/>
+        <Caret Line="2103" TopLine="2085"/>
       </Position29>
       <Position30>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="3440" TopLine="3430"/>
+        <Caret Line="2105" TopLine="2087"/>
       </Position30>
     </JumpHistory>
     <RunParams>
@@ -546,7 +545,7 @@
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="6044"/>
+        <Line Value="6047"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
@@ -560,42 +559,63 @@
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="4406"/>
+        <Line Value="4409"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="3770"/>
+        <Line Value="3773"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="3707"/>
+        <Line Value="3710"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="7586"/>
+        <Line Value="7589"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="5062"/>
+        <Line Value="5065"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="6610"/>
+        <Line Value="6613"/>
+      </Item>
+      <Item>
+        <Kind Value="bpkSource"/>
+        <WatchScope Value="wpsLocal"/>
+        <WatchKind Value="wpkWrite"/>
+        <Source Value="ucteprincipal.pas"/>
+        <Line Value="3408"/>
+      </Item>
+      <Item>
+        <Kind Value="bpkSource"/>
+        <WatchScope Value="wpsLocal"/>
+        <WatchKind Value="wpkWrite"/>
+        <Source Value="ucteprincipal.pas"/>
+        <Line Value="3336"/>
+      </Item>
+      <Item>
+        <Kind Value="bpkSource"/>
+        <WatchScope Value="wpsLocal"/>
+        <WatchKind Value="wpkWrite"/>
+        <Source Value="ucteprincipal.pas"/>
+        <Line Value="3443"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
@@ -603,27 +623,6 @@
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
         <Line Value="2093"/>
-      </Item>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="ucteprincipal.pas"/>
-        <Line Value="3405"/>
-      </Item>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="ucteprincipal.pas"/>
-        <Line Value="3333"/>
-      </Item>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="ucteprincipal.pas"/>
-        <Line Value="3440"/>
       </Item>
     </BreakPoints>
   </Debugging>

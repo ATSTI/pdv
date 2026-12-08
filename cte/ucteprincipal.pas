@@ -2120,7 +2120,8 @@ begin
 
       Imp.IBSCBS.gIBSCBS.vBC := dmCte.cdsCteVPREST.AsFloat;
 
-      Imp.IBSCBS.gIBSCBS.gIBSUF.pIBS := dmPdv.sqEmpresaP_IBS.AsFloat;;
+      //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSUF.pIBS := dmPdv.sqEmpresaP_IBS.AsFloat;
+      Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := dmPdv.sqEmpresaP_IBS.AsFloat;
 
 
       if(pReducao > 0)then
@@ -2130,10 +2131,11 @@ begin
       end;
 
 
+      //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSUF.vIBS := ((baseIBS_CBS*pIBS)/100);
+      Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := ((baseIBS_CBS*pIBS)/100);
 
-      Imp.IBSCBS.gIBSCBS.gIBSUF.vIBS := ((baseIBS_CBS*pIBS)/100);
-
-      Imp.IBSCBS.gIBSCBS.gIBSMun.pIBS := 0;
+      //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSMun.pIBS := 0;
+      Imp.IBSCBS.gIBSCBS.gIBSMun.pIBSMun := 0;
 
       //Imp.IBSCBS.gIBSCBS.gIBSMun.gDif.pDif := 5;
       //Imp.IBSCBS.gIBSCBS.gIBSMun.gDif.vDif := 50;
@@ -2143,7 +2145,8 @@ begin
       Imp.IBSCBS.gIBSCBS.gIBSMun.gRed.pRedAliq := dmPdv.sqEmpresaREDUCAO_IBS.AsFloat;
       Imp.IBSCBS.gIBSCBS.gIBSMun.gRed.pAliqEfet := 0;
 
-      Imp.IBSCBS.gIBSCBS.gIBSMun.vIBS := 0;
+      // 08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSMun.vIBS := 0;
+      Imp.IBSCBS.gIBSCBS.gIBSMun.vIBSMun := 0;
 
       //\\\\ vIBS = vIBS do IBSUF + vIBS do IBSMun
       Imp.IBSCBS.gIBSCBS.vIBS := ((baseIBS_CBS*pIBS)/100); // dmCte.cdsCteVPREST.AsFloat;;
@@ -7663,7 +7666,8 @@ begin
          edtAntCNPJ.Text := edtExpCNPJ.Text;
          edtAntIE.Text := edtExpIE.Text;
          edtAntUF.Text := edtExpUF.Text;
-         v_lerxml := procCTe.chCTe;
+         // 08/12/2026 v_lerxml := procCTe.chCTe;
+         v_lerxml := procCTe.chDFe;
          edtAntCHCTE.Text := v_lerxml;
        end;
        // Remetente
