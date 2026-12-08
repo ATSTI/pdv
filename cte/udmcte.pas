@@ -21,6 +21,7 @@ type
     cdsCteCARAC_SERV: TStringField;
     cdsCteCARAC_TRANSP: TStringField;
     cdsCteCHCTE: TStringField;
+    cdsCteCIOT: TStringField;
     cdsCteCODEMITENTE: TLongintField;
     cdsCteCODIGOMUNICIPIO: TStringField;
     cdsCteCOD_CTE: TLongintField;

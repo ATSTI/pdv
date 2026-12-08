@@ -8,7 +8,6 @@ object dmPdv: TdmPdv
   object IbCon: TIBConnection
     Connected = False
     LoginPrompt = False
-    DatabaseName = 'D:\clientes\dnz\bd\SGE_DNZ.FDB'
     KeepConnection = False
     Params.Strings = (
       'port=3050'
@@ -30,9 +29,689 @@ object dmPdv: TdmPdv
     Top = 16
   end
   object sqBusca: TSQLQuery
-    FieldDefs = <>
+    FieldDefs = <    
+      item
+        Name = 'CODCLIENTE'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'NOMECLIENTE'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'RAZAOSOCIAL'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'CONTATO'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'TIPOFIRMA'
+        DataType = ftSmallint
+        Precision = -1
+      end    
+      item
+        Name = 'CPF'
+        DataType = ftString
+        Precision = -1
+        Size = 14
+      end    
+      item
+        Name = 'CNPJ'
+        DataType = ftString
+        Precision = -1
+        Size = 18
+      end    
+      item
+        Name = 'INSCESTADUAL'
+        DataType = ftString
+        Precision = -1
+        Size = 24
+      end    
+      item
+        Name = 'RG'
+        DataType = ftString
+        Precision = -1
+        Size = 14
+      end    
+      item
+        Name = 'SEGMENTO'
+        DataType = ftSmallint
+        Precision = -1
+      end    
+      item
+        Name = 'REGIAO'
+        DataType = ftSmallint
+        Precision = -1
+      end    
+      item
+        Name = 'LIMITECREDITO'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'DATACADASTRO'
+        DataType = ftDate
+        Precision = -1
+      end    
+      item
+        Name = 'CODUSUARIO'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'STATUS'
+        DataType = ftSmallint
+        Precision = -1
+      end    
+      item
+        Name = 'HOMEPAGE'
+        DataType = ftString
+        Precision = -1
+        Size = 40
+      end    
+      item
+        Name = 'PRAZORECEBIMENTO'
+        DataType = ftSmallint
+        Precision = -1
+      end    
+      item
+        Name = 'PRAZOENTREGA'
+        DataType = ftSmallint
+        Precision = -1
+      end    
+      item
+        Name = 'CODBANCO'
+        DataType = ftSmallint
+        Precision = -1
+      end    
+      item
+        Name = 'BASE_ICMS'
+        DataType = ftSmallint
+        Precision = -1
+      end    
+      item
+        Name = 'DATANASC'
+        DataType = ftDate
+        Precision = -1
+      end    
+      item
+        Name = 'CONTA_CLIENTE'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'OBS'
+        DataType = ftString
+        Precision = -1
+        Size = 200
+      end    
+      item
+        Name = 'TEM_IE'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'DATARESC'
+        DataType = ftDate
+        Precision = -1
+      end    
+      item
+        Name = 'NOMEMAE'
+        DataType = ftString
+        Precision = -1
+        Size = 80
+      end    
+      item
+        Name = 'SEXO'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'FORMA_CORRESPOND'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'GRUPO_CLIENTE'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'CODINCLUCANC'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'EXIST_COBERT'
+        DataType = ftString
+        Precision = -1
+        Size = 6
+      end    
+      item
+        Name = 'EXISTCOPART'
+        DataType = ftString
+        Precision = -1
+        Size = 6
+      end    
+      item
+        Name = 'DATAREINC'
+        DataType = ftDate
+        Precision = -1
+      end    
+      item
+        Name = 'GERAAVISO'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'GERAENV'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'GERABOL'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'EMVIAGEM'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'DTAALTERA'
+        DataType = ftDate
+        Precision = -1
+      end    
+      item
+        Name = 'SERIELETRA'
+        DataType = ftString
+        Precision = -1
+        Size = 4
+      end    
+      item
+        Name = 'SERIE'
+        DataType = ftString
+        Precision = -1
+        Size = 4
+      end    
+      item
+        Name = 'RA'
+        DataType = ftString
+        Precision = -1
+        Size = 10
+      end    
+      item
+        Name = 'CURSO'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'IP'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'N_CONTRATO'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'MAC'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'MARCA'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'BANDA_UPLOAD'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'BANDA_DOWLOAD'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'TORRE_CONECCAO'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'COD_FAIXA'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'DESCONTO'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'MENSALIDADE'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'ANUIDADE'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'PARCELA'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'PARCELAGERADAS'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'NUMERO'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'DATANASCIMENTO'
+        DataType = ftDateTime
+        Precision = -1
+      end    
+      item
+        Name = 'ANOLETIVO'
+        DataType = ftString
+        Precision = -1
+        Size = 4
+      end    
+      item
+        Name = 'SITUACAOESCOLAR'
+        DataType = ftString
+        Precision = -1
+        Size = 2
+      end    
+      item
+        Name = 'RGMAE'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'CPFMAE'
+        DataType = ftString
+        Precision = -1
+        Size = 14
+      end    
+      item
+        Name = 'PAI'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'RGPAI'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'CPFPAI'
+        DataType = ftString
+        Precision = -1
+        Size = 14
+      end    
+      item
+        Name = 'LANCADOCLASSE'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'TRANSPORTE'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'CIDADENASC'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'UFNASC'
+        DataType = ftString
+        Precision = -1
+        Size = 2
+      end    
+      item
+        Name = 'NACIONALIDADE'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'CERTIDAONASCNUM'
+        DataType = ftString
+        Precision = -1
+        Size = 10
+      end    
+      item
+        Name = 'LIVRONASC'
+        DataType = ftString
+        Precision = -1
+        Size = 10
+      end    
+      item
+        Name = 'FLLIVRONASC'
+        DataType = ftString
+        Precision = -1
+        Size = 5
+      end    
+      item
+        Name = 'LOCALTRABPAI'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'LOCALTRABMAE'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'TELTRABPAI'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'TELTRABMAE'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'INFONECESSARIAS'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'CARTEIRAVACINACAO'
+        DataType = ftString
+        Precision = -1
+        Size = 10
+      end    
+      item
+        Name = 'RAPRODESP'
+        DataType = ftString
+        Precision = -1
+        Size = 10
+      end    
+      item
+        Name = 'LOCALTRABALUNO'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'TELTRABALUNO'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'RAPROD'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'CERT_NAS_COMARCA'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'CERT_NAS_UF'
+        DataType = ftString
+        Precision = -1
+        Size = 2
+      end    
+      item
+        Name = 'CERT_NAS_MUNICIPIO'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'CERT_NAS_DISTRITO'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'CERT_NAS_SUBDISTRITO'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'DIVERSO1'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'DIVERSO2'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'DATAEMISSAORG'
+        DataType = ftDate
+        Precision = -1
+      end    
+      item
+        Name = 'ESTADORG'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 2
+      end    
+      item
+        Name = 'COMUNICAALUNO'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'FONEMAE'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'CELULARMAE'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'COMUNICAMAE'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'FONEPAI'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'CELULARPAI'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'COMUNICAPAI'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'VALOR_MATRICULA'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'DATATRANSF'
+        DataType = ftDate
+        Precision = -1
+      end    
+      item
+        Name = 'COR_RACA'
+        DataType = ftString
+        Precision = -1
+        Size = 25
+      end    
+      item
+        Name = 'PERIODO'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'FOTO'
+        DataType = ftString
+        Precision = -1
+        Size = 300
+      end    
+      item
+        Name = 'DATA_MATRICULA'
+        DataType = ftDateTime
+        Precision = -1
+      end    
+      item
+        Name = 'CODRESPONSAVEL'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ID_COB'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'COD_TRANPORTADORA'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'BLOQUEADO'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'BLOQUEIO'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'CFOP'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 4
+      end    
+      item
+        Name = 'COD_CLI'
+        DataType = ftString
+        Precision = -1
+        Size = 10
+      end    
+      item
+        Name = 'CORTESIA'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'VALOR_CONSUMO'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'VALOR_CORTESIA'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'E_FORNECEDOR'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'CODFORNECEDOR'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'CODFISCAL'
+        DataType = ftFixedChar
+        Precision = -1
+        Size = 1
+      end    
+      item
+        Name = 'CARGOFUNCAO'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'SUFRAMA'
+        DataType = ftString
+        Precision = -1
+        Size = 9
+      end>
     Database = IbCon
     Transaction = sTrans
+    SQL.Strings = (
+      ''
+    )
     Params = <>
     Macros = <>
     Left = 264

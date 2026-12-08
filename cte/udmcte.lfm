@@ -35,7 +35,7 @@ object dmCte: TdmCte
         Name = 'CTE_NATOP'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'IFORPAG'
@@ -46,13 +46,13 @@ object dmCte: TdmCte
         Name = 'MODELO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'CTE_SERIE'
         DataType = ftString
         Precision = -1
-        Size = 24
+        Size = 6
       end    
       item
         Name = 'CTE_NUMERO'
@@ -93,37 +93,37 @@ object dmCte: TdmCte
         Name = 'VERPROC'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'REFCTE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'CODIGOMUNICIPIO'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'EMPRESACIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EMPRESAESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'MODAL'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'TIPOSERVICO'
@@ -134,55 +134,55 @@ object dmCte: TdmCte
         Name = 'ENV_CODCIDADE'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'ENV_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'ENV_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'INI_CODCIDADE'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'INI_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'INI_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'FIM_CODCIDADE'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'FIM_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'FIM_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'RETIRA'
@@ -193,7 +193,7 @@ object dmCte: TdmCte
         Name = 'DETRETIRA'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EMITENTE'
@@ -204,85 +204,85 @@ object dmCte: TdmCte
         Name = 'E_RG'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'E_CNPJCPF'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'E_IESTADUAL'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'E_RSOCIAL'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'E_FANTASIA'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'E_TELEFONE'
         DataType = ftString
         Precision = -1
-        Size = 60
+        Size = 15
       end    
       item
         Name = 'E_ENDERECO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'E_NUMERO'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'E_COMPLEMENTO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'E_BAIRRO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'E_CODIGOMUNICIPI'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'E_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'E_CEP'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'E_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'E_CODIGOPAIS'
@@ -293,7 +293,7 @@ object dmCte: TdmCte
         Name = 'E_PAIS'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'TOMADORSERVICO'
@@ -304,85 +304,85 @@ object dmCte: TdmCte
         Name = 'T_RG'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'T_CNPJCPF'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'T_IESTADUAL'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'T_RSOCIAL'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'T_FANTASIA'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'T_TELEFONE'
         DataType = ftString
         Precision = -1
-        Size = 60
+        Size = 15
       end    
       item
         Name = 'T_ENDERECO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'T_NUMERO'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'T_COMPLEMENTO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'T_BAIRRO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'T_CODIGOMUNICIPI'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'T_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'T_CEP'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'T_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'T_CODIGOPAIS'
@@ -393,7 +393,7 @@ object dmCte: TdmCte
         Name = 'T_PAIS'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'REMETENTE'
@@ -404,85 +404,85 @@ object dmCte: TdmCte
         Name = 'R_RG'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'R_CNPJCPF'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'R_IESTADUAL'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'R_RSOCIAL'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'R_FANTASIA'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'R_TELEFONE'
         DataType = ftString
         Precision = -1
-        Size = 60
+        Size = 15
       end    
       item
         Name = 'R_ENDERECO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'R_NUMERO'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'R_COMPLEMENTO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'R_BAIRRO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'R_CODIGOMUNICIPI'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'R_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'R_CEP'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'R_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'R_CODIGOPAIS'
@@ -493,7 +493,7 @@ object dmCte: TdmCte
         Name = 'R_PAIS'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'DESTINATARIO'
@@ -504,85 +504,85 @@ object dmCte: TdmCte
         Name = 'D_RG'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'D_CNPJCPF'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'D_IESTADUAL'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'D_RSOCIAL'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'D_FANTASIA'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'D_TELEFONE'
         DataType = ftString
         Precision = -1
-        Size = 60
+        Size = 15
       end    
       item
         Name = 'D_ENDERECO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'D_NUMERO'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'D_COMPLEMENTO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'D_BAIRRO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'D_CODIGOMUNICIPI'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'D_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'D_CEP'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'D_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'D_CODIGOPAIS'
@@ -593,7 +593,7 @@ object dmCte: TdmCte
         Name = 'D_PAIS'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EXPEDITOR'
@@ -604,85 +604,85 @@ object dmCte: TdmCte
         Name = 'EX_RG'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'EX_CNPJCPF'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'EX_IESTADUAL'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'EX_RSOCIAL'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EX_FANTASIA'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EX_TELEFONE'
         DataType = ftString
         Precision = -1
-        Size = 60
+        Size = 15
       end    
       item
         Name = 'EX_ENDERECO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EX_NUMERO'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'EX_COMPLEMENTO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EX_BAIRRO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EX_CODIGOMUNICIPI'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'EX_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'EX_CEP'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'EX_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'EX_CODIGOPAIS'
@@ -693,31 +693,31 @@ object dmCte: TdmCte
         Name = 'EX_PAIS'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'CARAC_TRANSP'
         DataType = ftString
         Precision = -1
-        Size = 60
+        Size = 15
       end    
       item
         Name = 'CARAC_SERV'
         DataType = ftString
         Precision = -1
-        Size = 120
+        Size = 30
       end    
       item
         Name = 'FUNC_EMI'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'DET_RETIRA'
         DataType = ftString
         Precision = -1
-        Size = 640
+        Size = 160
       end    
       item
         Name = 'VPREST'
@@ -733,7 +733,7 @@ object dmCte: TdmCte
         Name = 'COMPONENTE'
         DataType = ftString
         Precision = -1
-        Size = 60
+        Size = 15
       end    
       item
         Name = 'VCOMPONENTE'
@@ -754,7 +754,7 @@ object dmCte: TdmCte
         Name = 'STATUS'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'VALINFCARGA'
@@ -765,19 +765,19 @@ object dmCte: TdmCte
         Name = 'PROPRED'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'OUTCAT'
         DataType = ftString
         Precision = -1
-        Size = 120
+        Size = 30
       end    
       item
         Name = 'RNTRC'
         DataType = ftString
         Precision = -1
-        Size = 32
+        Size = 8
       end    
       item
         Name = 'DATARODPREV'
@@ -793,19 +793,19 @@ object dmCte: TdmCte
         Name = 'OBS_GERAL'
         DataType = ftString
         Precision = -1
-        Size = 1200
+        Size = 300
       end    
       item
         Name = 'NPROT'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'CHCTE'
         DataType = ftString
         Precision = -1
-        Size = 200
+        Size = 50
       end    
       item
         Name = 'RECEBEDOR'
@@ -816,85 +816,85 @@ object dmCte: TdmCte
         Name = 'RE_RG'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'RE_CNPJCPF'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'RE_IESTADUAL'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'RE_RSOCIAL'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'RE_FANTASIA'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'RE_TELEFONE'
         DataType = ftString
         Precision = -1
-        Size = 60
+        Size = 15
       end    
       item
         Name = 'RE_ENDERECO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'RE_NUMERO'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'RE_COMPLEMENTO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'RE_BAIRRO'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'RE_CODIGOMUNICIPI'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'RE_CIDADE'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'RE_CEP'
         DataType = ftString
         Precision = -1
-        Size = 40
+        Size = 10
       end    
       item
         Name = 'RE_ESTADO'
         DataType = ftFixedChar
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'RE_CODIGOPAIS'
@@ -905,25 +905,25 @@ object dmCte: TdmCte
         Name = 'RE_PAIS'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'OUTPDOC'
         DataType = ftString
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'OUDESCOUTRO'
         DataType = ftString
         Precision = -1
-        Size = 400
+        Size = 100
       end    
       item
         Name = 'OUNDOC'
         DataType = ftString
         Precision = -1
-        Size = 80
+        Size = 20
       end    
       item
         Name = 'OUDEMI'
@@ -936,16 +936,88 @@ object dmCte: TdmCte
         Precision = -1
       end    
       item
+        Name = 'ANT_CNPJ'
+        DataType = ftString
+        Precision = -1
+        Size = 20
+      end    
+      item
+        Name = 'ANT_IE'
+        DataType = ftString
+        Precision = -1
+        Size = 20
+      end    
+      item
+        Name = 'ANT_UF'
+        DataType = ftString
+        Precision = -1
+        Size = 2
+      end    
+      item
+        Name = 'ANT_NOME'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'ANT_CHCTE'
+        DataType = ftString
+        Precision = -1
+        Size = 60
+      end    
+      item
+        Name = 'IN_IMPOSTOS'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'VALPREDBC'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'VALVBC'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'VALPICMS'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'VALVICMS'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'VALVCRED'
+        DataType = ftFloat
+        Precision = -1
+      end    
+      item
+        Name = 'NPROTCANCEL'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'STATUS_CTE'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
         Name = 'UFPER'
         DataType = ftString
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'INFADFISCO'
         DataType = ftString
         Precision = -1
-        Size = 2000
+        Size = 500
       end    
       item
         Name = 'VPIS'
@@ -976,7 +1048,7 @@ object dmCte: TdmCte
         Name = 'XDESCSERV'
         DataType = ftString
         Precision = -1
-        Size = 120
+        Size = 30
       end    
       item
         Name = 'QCARGA'
@@ -992,97 +1064,103 @@ object dmCte: TdmCte
         Name = 'TAF'
         DataType = ftString
         Precision = -1
-        Size = 48
+        Size = 12
       end    
       item
         Name = 'NROREGESTADUAL'
         DataType = ftString
         Precision = -1
-        Size = 100
+        Size = 25
       end    
       item
         Name = 'VEICRENAVAM'
         DataType = ftString
         Precision = -1
-        Size = 44
+        Size = 11
       end    
       item
         Name = 'VEICPLACA'
         DataType = ftString
         Precision = -1
-        Size = 28
+        Size = 7
       end    
       item
         Name = 'VEIUF'
         DataType = ftString
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'OBSCONT'
         DataType = ftString
         Precision = -1
-        Size = 1600
+        Size = 400
       end    
       item
         Name = 'TCPF'
         DataType = ftString
         Precision = -1
-        Size = 44
+        Size = 11
       end    
       item
         Name = 'TCNPJ'
         DataType = ftString
         Precision = -1
-        Size = 56
+        Size = 14
       end    
       item
         Name = 'TTAF'
         DataType = ftString
         Precision = -1
-        Size = 48
+        Size = 12
       end    
       item
         Name = 'TNROREGESTADUAL'
         DataType = ftString
         Precision = -1
-        Size = 100
+        Size = 25
       end    
       item
         Name = 'TXNOME'
         DataType = ftString
         Precision = -1
-        Size = 240
+        Size = 60
       end    
       item
         Name = 'TIE'
         DataType = ftString
         Precision = -1
-        Size = 56
+        Size = 14
       end    
       item
         Name = 'TUF'
         DataType = ftString
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'TTPPROP'
         DataType = ftString
         Precision = -1
-        Size = 56
+        Size = 14
       end    
       item
         Name = 'TUFT'
         DataType = ftString
         Precision = -1
-        Size = 8
+        Size = 2
       end    
       item
         Name = 'OBSFISCO'
         DataType = ftString
         Precision = -1
-        Size = 1200
+        Size = 300
+      end    
+      item
+        Name = 'CIOT'
+        DataType = ftString
+        Precision = -1
+        Size = 12
       end>
     Database = dmPdv.IbCon
     Transaction = dmPdv.sTrans
@@ -3094,6 +3172,16 @@ object dmCte: TdmCte
       ReadOnly = False
       Required = False
       Size = 1200
+    end
+    object cdsCteCIOT: TStringField
+      FieldKind = fkData
+      FieldName = 'CIOT'
+      Index = 200
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 12
     end
   end
   object sqQC: TSQLQuery

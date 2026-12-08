@@ -18,6 +18,7 @@ type
     acFechar: TAction;
     ActionList1: TActionList;
     BitBtn1: TBitBtn;
+    btnGerarCSV: TBitBtn;
     BitBtn3: TBitBtn;
     btnSair: TBitBtn;
     btnConfirma: TBitBtn;
@@ -30,6 +31,7 @@ type
     edDataIni: TDateTimePicker;
     edDataFim: TDateTimePicker;
     DBGrid1: TDBGrid;
+    edtCodcliente: TEdit;
     edValorBusca: TMaskEdit;
     edTotalTroca: TMaskEdit;
     edLiquido: TMaskEdit;
@@ -38,6 +40,7 @@ type
     Label1: TLabel;
     edPedido: TLabeledEdit;
     Label10: TLabel;
+    Label11: TLabel;
     Label2: TLabel;
     Label3: TLabel;
     edValorTotal: TMaskEdit;
@@ -61,6 +64,7 @@ type
     procedure btnConfirmaClick(Sender: TObject);
     procedure btnFecharCaixaOdooClick(Sender: TObject);
     procedure btnFecharCaixaClick(Sender: TObject);
+    procedure btnGerarCSVClick(Sender: TObject);
     procedure btnPROCClick(Sender: TObject);
     procedure btnProcurarClick(Sender: TObject);
     procedure btnReforcoClick(Sender: TObject);
@@ -71,6 +75,7 @@ type
     procedure edPedidoKeyPress(Sender: TObject; var Key: char);
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure GerarCSV;
   private
 
   public
@@ -95,6 +100,83 @@ end;
 procedure TfMovimentoProc.btnProcurarClick(Sender: TObject);
 begin
   acBuscar.Execute;
+end;
+
+procedure TfMovimentoProc.GerarCSV;
+var
+  slCSV: TStringList;
+  linha, valorCampo: String;
+  i: Integer;
+  saveDlg: TSaveDialog;
+  bm: TBookmark;
+begin
+  if (not dmPdv.sqBusca.Active) or (dmPdv.sqBusca.IsEmpty) then
+  begin
+    ShowMessage('Nenhum registro encontrado para gerar o CSV.');
+    Exit;
+  end;
+
+  saveDlg := TSaveDialog.Create(nil);
+  slCSV := TStringList.Create;
+  try
+    saveDlg.Title := 'Salvar consulta em CSV';
+    saveDlg.Filter := 'Arquivo CSV (*.csv)|*.csv';
+    saveDlg.DefaultExt := 'csv';
+    if(edtCodcliente.Text <> '')then
+      saveDlg.FileName := 'Consulta_Movimentos_' + edtCodcliente.Text + '_'+ FormatDateTime('ddmmyyy_hhnnss', Now) + '.csv'
+    else
+    saveDlg.FileName := 'Consulta_Movimentos_' + FormatDateTime('ddmmyyy_hhnnss', Now) + '.csv';
+
+    if saveDlg.Execute then
+    begin
+      dmPdv.sqBusca.DisableControls;
+      bm := dmPdv.sqBusca.GetBookmark;
+      try
+        // Cabeçalho com as colunas
+        linha := '';
+        for i := 0 to dmPdv.sqBusca.FieldCount - 1 do
+        begin
+          if i > 0 then linha := linha + ';';
+          linha := linha + dmPdv.sqBusca.Fields[i].FieldName;
+        end;
+        slCSV.Add(linha);
+        // Linhas
+        dmPdv.sqBusca.First;
+        while not dmPdv.sqBusca.EOF do
+        begin
+          linha := '';
+          for i := 0 to dmPdv.sqBusca.FieldCount - 1 do
+          begin
+            if i > 0 then linha := linha + ';';
+
+            // Formata valores monetários
+            if dmPdv.sqBusca.Fields[i].DataType in [ftFloat, ftCurrency, ftBCD, ftFMTBcd] then
+              valorCampo := FormatFloat('0.00', dmPdv.sqBusca.Fields[i].AsFloat)
+            else
+              valorCampo := dmPdv.sqBusca.Fields[i].AsString;
+
+            valorCampo := StringReplace(valorCampo, ';', ',', [rfReplaceAll]);
+            valorCampo := StringReplace(valorCampo, sLineBreak, ' ', [rfReplaceAll]);
+            linha := linha + valorCampo;
+          end;
+          slCSV.Add(linha);
+          dmPdv.sqBusca.Next;
+        end;
+
+        // Salva o arquivo
+        slCSV.SaveToFile(saveDlg.FileName, TEncoding.UTF8);
+        ShowMessage('CSV gerado com sucesso em:' + sLineBreak + saveDlg.FileName);
+      finally
+        if dmPdv.sqBusca.BookmarkValid(bm) then
+          dmPdv.sqBusca.GotoBookmark(bm);
+        dmPdv.sqBusca.FreeBookmark(bm);
+        dmPdv.sqBusca.EnableControls;
+      end;
+    end;
+  finally
+    slCSV.Free;
+    saveDlg.Free;
+  end;
 end;
 
 procedure TfMovimentoProc.btnReforcoClick(Sender: TObject);
@@ -175,6 +257,8 @@ begin
   // sqlProc += ' AND m.CODALMOXARIFADO = ' + dmPdv.ccusto;  tem q ser usuario
   // pois o  CCUSTO muda com o caixa todo dia
   sqlProc += ' AND m.CODCLIENTE > 0 ';
+  if(edtCodcliente.Text <> '')then
+    sqlProc += ' AND m.CODCLIENTE = ' + QuotedStr(edtCodcliente.Text);
   sqlProc += ' AND m.CODUSUARIO = ' + dmPdv.varLogado;
   if (edPedido.Text = '') then
   begin
@@ -255,6 +339,7 @@ begin
   end;
   liquido := total - troca;
   edLiquido.Text:= FormatFloat('#,,,0.00',liquido);
+
 end;
 
 procedure TfMovimentoProc.acFecharExecute(Sender: TObject);
@@ -379,6 +464,11 @@ begin
     acBuscar.Execute;
 
   end;
+end;
+
+procedure TfMovimentoProc.btnGerarCSVClick(Sender: TObject);
+begin
+   GerarCSV; // Gera o CSV da consulta
 end;
 
 procedure TfMovimentoProc.btnSALVClick(Sender: TObject);

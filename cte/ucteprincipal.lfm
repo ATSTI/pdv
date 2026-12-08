@@ -4,8 +4,8 @@ object fCTePrincipal: TfCTePrincipal
   Top = 34
   Width = 1305
   Caption = 'CTe - Conhecimento de Transporte Eletrônico'
-  ClientHeight = 0
-  ClientWidth = 0
+  ClientHeight = 649
+  ClientWidth = 1305
   Position = poScreenCenter
   LCLVersion = '4.6.0.0'
   OnCreate = FormCreate
@@ -1589,9 +1589,9 @@ object fCTePrincipal: TfCTePrincipal
         Height = 555
         Top = 0
         Width = 1297
-        ActivePage = TabSheet11
+        ActivePage = TabTomador
         Align = alClient
-        TabIndex = 8
+        TabIndex = 2
         TabOrder = 0
         OnChange = pcCteChange
         OnChanging = pcCteChanging
@@ -11243,6 +11243,7 @@ object fCTePrincipal: TfCTePrincipal
               Top = 48
               Width = 168
               TabOrder = 0
+              OnChange = edtRodRNTRCChange
             end
             object Label124: TLabel
               Left = 248
@@ -11252,7 +11253,6 @@ object fCTePrincipal: TfCTePrincipal
               Align = alCustom
               Caption = 'Data Prevista de Entrega'
               ParentColor = False
-              Visible = False
             end
             object dataRodPrev: TDateTimePicker
               Left = 251
@@ -11269,7 +11269,6 @@ object fCTePrincipal: TfCTePrincipal
               TrailingSeparator = False
               TextForNullDate = 'NULL'
               LeadingZeros = True
-              Visible = False
               Kind = dtkDate
               TimeFormat = tf24
               TimeDisplay = tdHMS
@@ -11318,6 +11317,21 @@ object fCTePrincipal: TfCTePrincipal
               Width = 640
               Caption = 'Ordem de Coleta Associadas'
               TabOrder = 4
+            end
+            object edtRodCIOT: TEdit
+              Left = 424
+              Height = 23
+              Top = 47
+              Width = 168
+              TabOrder = 5
+              OnChange = edtRodRNTRCChange
+            end
+            object Label188: TLabel
+              Left = 428
+              Height = 15
+              Top = 31
+              Width = 26
+              Caption = 'CIOT'
             end
           end
           object Panel5: TPanel

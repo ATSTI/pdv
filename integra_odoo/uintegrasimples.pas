@@ -1128,7 +1128,7 @@ Var
   responseData: String;
   ArquivoINI: TIniFile;
 begin
-  edtUltimpoPedido:='';
+    edtUltimpoPedido:='';
     ArquivoINI := TIniFile.Create('pdv_caixa.ini');
     c_caixa := ArquivoINI.ReadString('PDV', 'caixa', dmPdv.ccusto);
     fIntegracaoOdoo.Caption:= 'Integrando Caixa : ' + c_caixa;
@@ -1147,6 +1147,7 @@ begin
         edtUltimpoPedido := ler_retorno(responseData);
     end;
     result := edtUltimpoPedido;
+
 end;
 
 function TfIntegracaoOdoo.consultaUltimoPedidoGeral(): String;

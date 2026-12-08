@@ -1,7 +1,7 @@
 object fMovimentoProc: TfMovimentoProc
-  Left = 216
+  Left = 135
   Height = 566
-  Top = 113
+  Top = 107
   Width = 1120
   Caption = 'Lista Pedidos'
   ClientHeight = 566
@@ -99,10 +99,10 @@ object fMovimentoProc: TfMovimentoProc
       MonthNames = 'Long'
     end
     object edPedido: TLabeledEdit
-      Left = 442
+      Left = 408
       Height = 29
-      Top = 41
-      Width = 80
+      Top = 39
+      Width = 47
       EditLabel.Height = 29
       EditLabel.Width = 71
       EditLabel.Caption = 'edPedido'
@@ -118,10 +118,10 @@ object fMovimentoProc: TfMovimentoProc
       OnKeyPress = edPedidoKeyPress
     end
     object rgStatus: TRadioGroup
-      Left = 750
+      Left = 732
       Height = 71
       Top = -2
-      Width = 181
+      Width = 174
       AutoFill = True
       Caption = 'Situacao'
       ChildSizing.LeftRightSpacing = 6
@@ -132,7 +132,7 @@ object fMovimentoProc: TfMovimentoProc
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 2
       ClientHeight = 53
-      ClientWidth = 177
+      ClientWidth = 170
       Columns = 2
       Font.CharSet = ANSI_CHARSET
       Font.Color = clBlack
@@ -188,11 +188,11 @@ object fMovimentoProc: TfMovimentoProc
       Text = 'Maior que'
     end
     object btnProcurar: TBitBtn
-      Left = 936
+      Left = 911
       Height = 48
       Hint = 'Procurar - F8'
       Top = 8
-      Width = 56
+      Width = 49
       Glyph.Data = {
         36100000424D3610000000000000360000002800000020000000200000000100
         2000000000000010000064000000640000000000000000000000000000000000
@@ -331,11 +331,11 @@ object fMovimentoProc: TfMovimentoProc
       OnClick = btnProcurarClick
     end
     object btnConfirma: TBitBtn
-      Left = 1000
+      Left = 961
       Height = 48
       Hint = 'Confirmar - F4'
       Top = 8
-      Width = 56
+      Width = 51
       Glyph.Data = {
         36100000424D3610000000000000360000002800000020000000200000000100
         2000000000000010000064000000640000000000000000000000000000000000
@@ -599,7 +599,7 @@ object fMovimentoProc: TfMovimentoProc
       ParentFont = False
     end
     object edVendedor: TEdit
-      Left = 365
+      Left = 348
       Height = 31
       Top = 39
       Width = 46
@@ -614,9 +614,9 @@ object fMovimentoProc: TfMovimentoProc
       TabOrder = 9
     end
     object edVendedorNome: TEdit
-      Left = 504
+      Left = 520
       Height = 31
-      Top = 4
+      Top = -1
       Width = 180
       Color = 14803425
       Font.CharSet = ANSI_CHARSET
@@ -640,18 +640,18 @@ object fMovimentoProc: TfMovimentoProc
       OnClick = BitBtn3Click
     end
     object Label6: TLabel
-      Left = 350
+      Left = 344
       Height = 21
-      Top = 12
-      Width = 73
-      Caption = 'Vendedor'
+      Top = 9
+      Width = 42
+      Caption = 'Vend.'
       ParentColor = False
     end
     object rgForma: TRadioGroup
-      Left = 528
+      Left = 519
       Height = 85
       Top = -12
-      Width = 224
+      Width = 209
       AutoFill = True
       ChildSizing.LeftRightSpacing = 6
       ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
@@ -661,7 +661,7 @@ object fMovimentoProc: TfMovimentoProc
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 2
       ClientHeight = 67
-      ClientWidth = 220
+      ClientWidth = 205
       Columns = 2
       Font.CharSet = ANSI_CHARSET
       Font.Height = -11
@@ -686,11 +686,37 @@ object fMovimentoProc: TfMovimentoProc
       OnClick = btnProcurarClick
     end
     object Label10: TLabel
-      Left = 448
+      Left = 412
       Height = 21
-      Top = 12
+      Top = 9
+      Width = 28
+      Caption = 'Ped'
+    end
+    object edtCodcliente: TEdit
+      Left = 464
+      Height = 29
+      Top = 39
+      Width = 45
+      TabOrder = 13
+    end
+    object Label11: TLabel
+      Left = 459
+      Height = 21
+      Top = 10
       Width = 52
-      Caption = 'Pedido'
+      Caption = 'Cod.Cli'
+    end
+    object btnGerarCSV: TBitBtn
+      Left = 1016
+      Height = 45
+      Hint = 'Gerar Arquivo CSV'
+      Top = 10
+      Width = 43
+      Caption = 'CSV'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 14
+      OnClick = btnGerarCSVClick
     end
   end
   object DBGrid1: TDBGrid
@@ -1357,7 +1383,7 @@ object fMovimentoProc: TfMovimentoProc
   object pnMemo: TPanel
     Left = 288
     Height = 248
-    Top = 264
+    Top = 248
     Width = 529
     ClientHeight = 248
     ClientWidth = 529

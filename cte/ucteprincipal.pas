@@ -186,6 +186,7 @@ type
     edtPathLogs: TEdit;
     edtReducaoCBS: TEdit;
     edtReducaoIBS: TEdit;
+    edtRodCIOT: TEdit;
     edtSenha: TEdit;
     edtSmtpHost: TEdit;
     edtSmtpPass: TEdit;
@@ -471,6 +472,7 @@ type
     Label185: TLabel;
     Label186: TLabel;
     Label187: TLabel;
+    Label188: TLabel;
     lblCteAtual: TLabel;
     Label17: TLabel;
     Label19: TLabel;
@@ -819,6 +821,7 @@ type
     procedure edtExpBuscaExit(Sender: TObject);
     procedure edtRecBuscaExit(Sender: TObject);
     procedure edtRemBuscaExit(Sender: TObject);
+    procedure edtRodRNTRCChange(Sender: TObject);
     procedure edtXMLCodChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
@@ -1125,6 +1128,8 @@ begin
     Ini.WriteInteger('Geral','TipoRemetente', rgRem.ItemIndex);
     Ini.WriteInteger('Geral','TipoRecebedor', rgRec.ItemIndex);
     Ini.WriteInteger('Geral','TipoExpedidor', rgExp.ItemIndex);
+    //2605/2026
+    Ini.WriteInteger('Geral', 'VersaoDF',    cbVersaoDF.ItemIndex);
 
     Ini.WriteInteger('Geral','CodSitTributario',combCodSitTrib.ItemIndex);
 
@@ -1288,6 +1293,8 @@ begin
   edtRodRNTRC.Text := Ini.ReadString( 'Geral', 'RNTRC'  , '');
   rntrc_padrao := edtRodRNTRC.Text;
 
+  //2605/2026
+  cbVersaoDF.ItemIndex      := Ini.ReadInteger('Geral', 'VersaoDF',       0);
 
   percent_icms     := Ini.ReadFloat( 'ICMS','Percentual'   , 0);
 
@@ -1425,6 +1432,7 @@ var
  baseIBS_CBS : double;
  vpCBS  : double;
  vpIBS  : double;
+
 begin
   //if ((rgTipoServico.ItemIndex = 1) or (rgTiposCte.ItemIndex = 1) and (edtAntCHCTE.Text = '')) then
   if (((rgTipoServico.ItemIndex = 1) or (rgTiposCte.ItemIndex = 1)) and (edtAntCHCTE.Text = '')) then
@@ -1453,6 +1461,17 @@ begin
         2: infCTe.versao := 4.0;
       end;
 
+      ACBrCTe1.Conhecimentos.Add;
+
+      with ACBrCTe1.Conhecimentos.Items[ACBrCTe1.Conhecimentos.Count - 1].CTe.infCTeNorm.rodo do
+      begin
+        RNTRC := edtRodRNTRC.Text;
+
+        // CORREÇÃO: Tente atribuir direto ao objeto, sem o .New
+        CIOT := edtRodCIOT.Text;
+      end;
+
+
     //
     // Dados de Identificação do CT-e
     //
@@ -1480,7 +1499,7 @@ begin
       end;
     end;
 
-   Ide.cUF:= 35; // Criar campo Tabela Empresa
+   Ide.cUF:= 35 ; // Criar campo Tabela Empresa
    Ide.cCT:= StrToInt(edtNumCte.Text); //   Código Aleatório   Estou usando o mesmo do numero da CTE
    Ide.CFOP:= StrToInt(edtCFOP.Text);
    Ide.natOp:= edtNatOpe.Text;
@@ -2088,7 +2107,12 @@ begin
 
       Imp.IBSCBS.gIBSCBS.vBC := dmCte.cdsCteVPREST.AsFloat;
 
-      Imp.IBSCBS.gIBSCBS.gIBSUF.pIBS := dmPdv.sqEmpresaP_IBS.AsFloat;
+
+
+      //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSUF.pIBS := dmPdv.sqEmpresaP_IBS.AsFloat;
+      Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := dmPdv.sqEmpresaP_IBS.AsFloat;
+
+
       //Imp.IBSCBS.gIBSCBS.gIBSUF.gDif.pDif := 5;
       //Imp.IBSCBS.gIBSCBS.gIBSUF.gDif.vDif := 50;
       //Imp.IBSCBS.gIBSCBS.gIBSUF.gDevTrib.vDevTrib := 50;
@@ -2099,9 +2123,12 @@ begin
         Imp.IBSCBS.gIBSCBS.gIBSUF.gRed.pAliqEfet := ((baseIBS_CBS*pIBS)/100);
       end;
 
-      Imp.IBSCBS.gIBSCBS.gIBSUF.vIBS := ((baseIBS_CBS*pIBS)/100);;
+      //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSUF.vIBS := ((baseIBS_CBS*pIBS)/100);
+      Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := ((baseIBS_CBS*pIBS)/100);
 
-      Imp.IBSCBS.gIBSCBS.gIBSMun.pIBS := 0;
+      //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSMun.pIBS := 0;
+      Imp.IBSCBS.gIBSCBS.gIBSMun.pIBSMun := 0;
+
       //Imp.IBSCBS.gIBSCBS.gIBSMun.gDif.pDif := 5;
       //Imp.IBSCBS.gIBSCBS.gIBSMun.gDif.vDif := 50;
       //Imp.IBSCBS.gIBSCBS.gIBSMun.gDevTrib.vDevTrib := 50;
@@ -2110,8 +2137,8 @@ begin
       Imp.IBSCBS.gIBSCBS.gIBSMun.gRed.pAliqEfet := 0;
 
 
-      Imp.IBSCBS.gIBSCBS.gIBSMun.vIBS := 0;
-
+      // 08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSMun.vIBS := 0;
+      Imp.IBSCBS.gIBSCBS.gIBSMun.vIBSMun := 0;
 
       //\\\\ vIBS = vIBS do IBSUF + vIBS do IBSMun
       Imp.IBSCBS.gIBSCBS.vIBS := ((baseIBS_CBS*pIBS)/100);
@@ -2154,11 +2181,25 @@ begin
     infCTeNorm.infCarga.proPred := edtProPred.Text; //DM_CNT.Conhec2Especie.AsString;
     infCTeNorm.infCarga.xOutCat := edtOutCat.Text; // DM_CNT.Conhec2Natureza.AsString;
 
+
+
+   // infCTeNorm.rodo.CIOT := '181818182222';
+
     //  Dados do Modal Rodoviário
-    infCTeNorm.rodo.RNTRC := edtRodRNTRC.Text;
+   // infCTeNorm.rodo.RNTRC := edtRodRNTRC.Text;
     //removido CTe 3.0
-    //if (dataRodPrev.Checked) then
-    //  infCTeNorm.rodo.dPrev := dataRodPrev.Date;
+    if (dataRodPrev.Checked) then
+      infCTeNorm.rodo.dPrev := dataRodPrev.Date;
+
+    // Abre o bloco para preencher o CIOT
+
+    with infCTeNorm.rodo do
+    begin
+      RNTRC := edtRodRNTRC.Text;
+      CIOT  := edtRodCIOT.Text;
+    end;
+
+
 
     case rgRodLotacao.ItemIndex of
       0: infCTeNorm.rodo.lota := ltNao;
@@ -2292,7 +2333,6 @@ begin
      1: Ide.forPag := fpAPagar;
      2: Ide.forPag := fpOutros;
     end;
-
 
     if not (dmCte.sqQC.Active)then
     begin
@@ -2756,6 +2796,9 @@ begin
   edtOutCat.Text       := dmCte.cdsCTEOUTCAT.AsString;
 
   edtRodRNTRC.Text     := dmCte.cdsCTERNTRC.AsString;
+  //26/05/2026
+  edtRodCIOT.Text     := dmCte.cdsCTECIOT.AsString ;
+
   if (dmCte.cdsCTEDATARODPREV.IsNull) then
   begin
     dataRodPrev.Checked := False;
@@ -3102,6 +3145,10 @@ begin
   begin
     vCteStr := 'UPDATE CTE SET RNTRC = ';
     vCteStr := vCteStr + QuotedStr(edtRodRNTRC.Text);
+    //26/05/2026
+    vCteStr := vCteStr +  ',CIOT = ';
+    vCteStr := vCteStr + QuotedStr(edtRodCIOT.Text);
+
     vCteStr := vCteStr +  ',DATARODPREV = ';
     if (dataRodPrev.Checked) then
       vCteStr := vCteStr + QuotedStr(FormatDateTime('mm/dd/yyyy',dataRodPrev.date))
@@ -4122,6 +4169,11 @@ begin
   buscaRemetente;
 end;
 
+procedure TfCTePrincipal.edtRodRNTRCChange(Sender: TObject);
+begin
+
+end;
+
 procedure TfCTePrincipal.BitBtn20Click(Sender: TObject);
 begin
 
@@ -4941,7 +4993,7 @@ begin
   vAux := edtNumCte.Text;
   ACBrCTe1.Conhecimentos.Clear;
   //ShowMessage('Vai carregar acbr');
-  ACBrCTe1.Configuracoes.Geral.VersaoDF := ve400;
+  ACBrCTe1.Configuracoes.Geral.VersaoDF := ve200;
   CarregarAcbr;
   //ShowMessage('Vai Gerar o xml');
   try
@@ -7381,7 +7433,8 @@ begin
          edtAntCNPJ.Text := edtExpCNPJ.Text;
          edtAntIE.Text := edtExpIE.Text;
          edtAntUF.Text := edtExpUF.Text;
-         v_lerxml := procCTe.chCTe;
+         // 08/12/2026 v_lerxml := procCTe.chCTe;
+         v_lerxml := procCTe.chDFe;
          edtAntCHCTE.Text := v_lerxml;
        end;
        // Remetente
