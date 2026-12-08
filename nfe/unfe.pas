@@ -1386,7 +1386,7 @@ begin
       SSLCryptLib           := TSSLCryptLib(cbCryptLib.ItemIndex);
       SSLHttpLib            := TSSLHttpLib(cbHttpLib.ItemIndex);
       SSLXmlSignLib         := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
-      cbSSLType.Enabled := (ACBrNFe2.Configuracoes.Geral.SSLHttpLib in [httpWinHttp, httpOpenSSL]);
+      //cbSSLType.Enabled := (ACBrNFe2.Configuracoes.Geral.SSLHttpLib in [httpWinHttp, httpOpenSSL]);
       AtualizaSSLLibsCombo;
     end;
   finally
@@ -4868,7 +4868,7 @@ begin
         SSLCryptLib           := TSSLCryptLib(cbCryptLib.ItemIndex);
         SSLHttpLib            := TSSLHttpLib(cbHttpLib.ItemIndex);
         SSLXmlSignLib         := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
-        cbSSLType.Enabled := (ACBrNFe1.Configuracoes.Geral.SSLHttpLib in [httpWinHttp, httpOpenSSL]);
+        //cbSSLType.Enabled := (ACBrNFe1.Configuracoes.Geral.SSLHttpLib in [httpWinHttp, httpOpenSSL]);
         AtualizaSSLLibsCombo;
       end;
 
