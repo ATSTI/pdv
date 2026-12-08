@@ -4,8 +4,8 @@ object fNfce: TfNfce
   Top = 130
   Width = 687
   Caption = 'Nota Fiscal Eletronica - Consumidor'
-  ClientHeight = 0
-  ClientWidth = 0
+  ClientHeight = 508
+  ClientWidth = 687
   Position = poScreenCenter
   LCLVersion = '4.6.0.0'
   OnCreate = FormCreate
@@ -195,8 +195,8 @@ object fNfce: TfNfce
     Height = 400
     Top = 80
     Width = 646
-    ActivePage = TabSheet4
-    TabIndex = 0
+    ActivePage = TabSheet5
+    TabIndex = 1
     TabOrder = 5
     object TabSheet4: TTabSheet
       Caption = 'NFCe'

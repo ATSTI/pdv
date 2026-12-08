@@ -379,7 +379,7 @@
     <Version Value="11"/>
     <PathDelim Value="\"/>
     <Target>
-      <Filename Value="C:\home\caixa2\prjPDV"/>
+      <Filename Value="C:\home\caixa_agropecuaria\prjPDV"/>
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>

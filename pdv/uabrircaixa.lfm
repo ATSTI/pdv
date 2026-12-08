@@ -21,9 +21,9 @@ object fAbrirCaixa: TfAbrirCaixa
     ParentColor = False
     TabOrder = 0
     object edCcred: TMaskEdit
-      Left = 424
+      Left = 432
       Height = 23
-      Top = 59
+      Top = 60
       Width = 116
       Alignment = taRightJustify
       Enabled = False
@@ -81,7 +81,7 @@ object fAbrirCaixa: TfAbrirCaixa
     object Label5: TLabel
       Left = 318
       Height = 16
-      Top = 92
+      Top = 90
       Width = 91
       Caption = 'Cartão Débito:'
       Font.CharSet = ANSI_CHARSET
@@ -96,7 +96,7 @@ object fAbrirCaixa: TfAbrirCaixa
     object Label6: TLabel
       Left = 356
       Height = 16
-      Top = 122
+      Top = 177
       Width = 53
       Caption = 'Cheque:'
       Font.CharSet = ANSI_CHARSET
@@ -109,9 +109,9 @@ object fAbrirCaixa: TfAbrirCaixa
       ParentFont = False
     end
     object Label7: TLabel
-      Left = 348
+      Left = 349
       Height = 16
-      Top = 173
+      Top = 148
       Width = 61
       Caption = 'Faturado:'
       Font.CharSet = ANSI_CHARSET
@@ -139,9 +139,9 @@ object fAbrirCaixa: TfAbrirCaixa
       ParentFont = False
     end
     object edCdeb: TMaskEdit
-      Left = 424
+      Left = 432
       Height = 23
-      Top = 87
+      Top = 88
       Width = 116
       Alignment = taRightJustify
       Enabled = False
@@ -152,10 +152,10 @@ object fAbrirCaixa: TfAbrirCaixa
       SpaceChar = '_'
     end
     object edCheque: TMaskEdit
-      Left = 424
+      Left = 435
       Height = 23
-      Top = 115
-      Width = 116
+      Top = 174
+      Width = 113
       Alignment = taRightJustify
       Enabled = False
       EnableSets = False
@@ -165,9 +165,9 @@ object fAbrirCaixa: TfAbrirCaixa
       SpaceChar = '_'
     end
     object edFaturado: TMaskEdit
-      Left = 424
+      Left = 432
       Height = 23
-      Top = 168
+      Top = 144
       Width = 116
       Alignment = taRightJustify
       Enabled = False
@@ -191,7 +191,7 @@ object fAbrirCaixa: TfAbrirCaixa
       SpaceChar = '_'
     end
     object edDinheiro: TMaskEdit
-      Left = 424
+      Left = 432
       Height = 23
       Top = 32
       Width = 116
@@ -221,7 +221,7 @@ object fAbrirCaixa: TfAbrirCaixa
     object Label11: TLabel
       Left = 324
       Height = 16
-      Top = 229
+      Top = 232
       Width = 85
       Caption = 'Total Vendas:'
       Font.CharSet = ANSI_CHARSET
@@ -247,9 +247,9 @@ object fAbrirCaixa: TfAbrirCaixa
       SpaceChar = '_'
     end
     object edTBruto: TMaskEdit
-      Left = 424
+      Left = 435
       Height = 23
-      Top = 224
+      Top = 227
       Width = 116
       Alignment = taRightJustify
       Enabled = False
@@ -359,7 +359,7 @@ object fAbrirCaixa: TfAbrirCaixa
       SpaceChar = '_'
     end
     object Memo1: TMemo
-      Left = 136
+      Left = 137
       Height = 62
       Top = 152
       Width = 171
@@ -370,9 +370,9 @@ object fAbrirCaixa: TfAbrirCaixa
       Visible = False
     end
     object edPix: TMaskEdit
-      Left = 424
+      Left = 432
       Height = 23
-      Top = 143
+      Top = 116
       Width = 116
       Alignment = taRightJustify
       Enabled = False
@@ -385,7 +385,7 @@ object fAbrirCaixa: TfAbrirCaixa
     object Label15: TLabel
       Left = 384
       Height = 16
-      Top = 149
+      Top = 119
       Width = 25
       Caption = 'Pix:'
       Font.CharSet = ANSI_CHARSET
@@ -461,9 +461,9 @@ object fAbrirCaixa: TfAbrirCaixa
       Caption = 'Serie NFCe : '
     end
     object Label22: TLabel
-      Left = 356
+      Left = 280
       Height = 16
-      Top = 197
+      Top = 119
       Width = 53
       Caption = 'Servipa:'
       Font.CharSet = ANSI_CHARSET
@@ -474,6 +474,7 @@ object fAbrirCaixa: TfAbrirCaixa
       Font.Style = [fsBold]
       ParentColor = False
       ParentFont = False
+      Visible = False
     end
     object Label23: TLabel
       Left = 202
@@ -1111,15 +1112,16 @@ object fAbrirCaixa: TfAbrirCaixa
     end
   end
   object edPixServipa: TMaskEdit
-    Left = 424
+    Left = 320
     Height = 23
-    Top = 192
-    Width = 116
+    Top = 112
+    Width = 32
     Alignment = taRightJustify
     Enabled = False
     EnableSets = False
     MaxLength = 0
     TabOrder = 2
+    Visible = False
     Text = '0,00'
     SpaceChar = '_'
   end

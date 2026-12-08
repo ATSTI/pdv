@@ -11860,20 +11860,20 @@ object fPdv: TfPdv
         item
           MaxSize = 50
           Title.Caption = 'N.'
-          Width = 50
+          Width = 30
           FieldName = 'NITEMPED'
         end      
         item
           MaxSize = 140
           Title.Caption = 'Código'
-          Width = 70
+          Width = 40
           FieldName = 'CODPRO'
         end      
         item
           MinSize = 200
           MaxSize = 600
           Title.Caption = 'Descrição'
-          Width = 240
+          Width = 220
           FieldName = 'DESCPRODUTO'
         end      
         item
@@ -11928,6 +11928,7 @@ object fPdv: TfPdv
       ParentBackground = False
       TabOrder = 4
       Visible = False
+      OnClick = pnProdBuscaClick
       object edBuscaDetalhe: TLabeledEdit
         Left = 104
         Height = 23
@@ -12050,9 +12051,9 @@ object fPdv: TfPdv
           OnClick = BitBtn11Click
         end
         object lblProdBusca: TLabel
-          Left = 24
+          Left = 16
           Height = 26
-          Top = 4
+          Top = 0
           Width = 74
           Caption = 'Produto:'
           Font.CharSet = ANSI_CHARSET
@@ -12093,6 +12094,15 @@ object fPdv: TfPdv
           SpaceChar = '_'
           OnChange = edPrecoChange
           OnKeyPress = edPreco1KeyPress
+        end
+        object btnInativa: TButton
+          Left = 11
+          Height = 25
+          Top = 16
+          Width = 77
+          Caption = 'Inativar'
+          TabOrder = 3
+          OnClick = btnInativaClick
         end
       end
     end
@@ -12288,6 +12298,7 @@ object fPdv: TfPdv
       ParentColor = False
       TabOrder = 6
       Visible = False
+      OnPaint = pnTrocaPaint
       object memoImp: TMemo
         Left = 32
         Height = 137
@@ -12356,7 +12367,7 @@ object fPdv: TfPdv
         OnClick = BitBtn13Click
       end
       object TIButton2: TTIButton
-        Left = 200
+        Left = 169
         Height = 45
         Hint = 'Devolução / Troca'
         Top = 144
@@ -12727,6 +12738,17 @@ object fPdv: TfPdv
         TabOrder = 1
       end
     end
+  end
+  object Memo3: TMemo
+    Left = 8
+    Height = 134
+    Top = 368
+    Width = 280
+    Lines.Strings = (
+      'Memo3'
+    )
+    TabOrder = 3
+    Visible = False
   end
   object dsLanc: TDataSource
     DataSet = dmPdv.sqLancamentos

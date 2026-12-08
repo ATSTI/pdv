@@ -4,8 +4,8 @@ object fRecebimento: TfRecebimento
   Top = 86
   Width = 845
   Caption = 'Recebimento'
-  ClientHeight = 0
-  ClientWidth = 0
+  ClientHeight = 565
+  ClientWidth = 845
   Position = poDesktopCenter
   LCLVersion = '4.6.0.0'
   OnCreate = FormCreate
@@ -1601,7 +1601,7 @@ object fRecebimento: TfRecebimento
     ClientWidth = 845
     TabOrder = 2
     object btnProcurar: TBitBtn
-      Left = 624
+      Left = 616
       Height = 48
       Hint = 'Procurar - F8'
       Top = 8
@@ -1744,7 +1744,7 @@ object fRecebimento: TfRecebimento
       OnClick = btnProcurarClick
     end
     object btnSair: TBitBtn
-      Left = 744
+      Left = 784
       Height = 48
       Hint = 'Sair - F9'
       Top = 8
@@ -2018,7 +2018,7 @@ object fRecebimento: TfRecebimento
       Text = '80'
     end
     object BitBtn24: TBitBtn
-      Left = 565
+      Left = 560
       Height = 48
       Hint = 'Imprimir Recibo'
       Top = 8
@@ -2195,7 +2195,7 @@ object fRecebimento: TfRecebimento
       ParentFont = False
     end
     object btnConfirma: TBitBtn
-      Left = 683
+      Left = 672
       Height = 48
       Hint = 'Confirmar - F4'
       Top = 8
@@ -2353,6 +2353,15 @@ object fRecebimento: TfRecebimento
       Top = 72
       Width = 39
       Caption = 'Fatura :'
+    end
+    object btnGerarCSV: TBitBtn
+      Left = 728
+      Height = 47
+      Top = 8
+      Width = 56
+      Caption = 'CSV'
+      TabOrder = 10
+      OnClick = btnGerarCSVClick
     end
   end
   object pnCartoes: TPanel
@@ -2931,6 +2940,7 @@ object fRecebimento: TfRecebimento
     Top = 216
     Width = 564
     TabOrder = 4
+    Visible = False
   end
   object dsRec: TDataSource
     DataSet = dmPdv.sqBusca
@@ -3336,5 +3346,9 @@ object fRecebimento: TfRecebimento
     Database = conOdoo
     Left = 584
     Top = 200
+  end
+  object SaveDialog1: TSaveDialog
+    Left = 650
+    Top = 65
   end
 end

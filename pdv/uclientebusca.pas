@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, DBGrids, Buttons, db, udmpdv, uPadraoBusca;
+  StdCtrls, DBGrids, Buttons, MaskEdit, db, udmpdv, uPadraoBusca;
 
 type
 
@@ -15,8 +15,11 @@ type
   TfClienteBusca = class(TfPadraoBusca)
     BitBtn2: TBitBtn;
     chCurso: TCheckBox;
+    DBGrid2: TDBGrid;
     dsCliente: TDataSource;
+    edCPF: TMaskEdit;
     Label2: TLabel;
+    RadioGroup2: TRadioGroup;
     procedure BitBtn2Click(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnGravarClick(Sender: TObject);
@@ -27,11 +30,13 @@ type
     procedure Edit2KeyPress(Sender: TObject; var Key: char);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormShow(Sender: TObject);
+    procedure RadioGroup2Click(Sender: TObject);
   private
     procedure Procurar();
   public
     cCodCliente: Integer;
     cNomeCliente : String;
+    cCNPJ : String;
     procedure BuscaCliente;
   end;
 
@@ -98,6 +103,7 @@ procedure TfClienteBusca.DBGrid1CellClick(Column: TColumn);
 begin
   cNomeCliente := dmPdv.sqBusca.FieldByName('NOMECLIENTE').AsString;
   cCodCliente  := dmPdv.sqBusca.FieldByName('CODCLIENTE').AsInteger;
+  cCNPJ        := dmPdv.sqBusca.FieldByName('CNPJ').AsString;;
 end;
 
 procedure TfClienteBusca.Edit1KeyPress(Sender: TObject; var Key: char);
@@ -136,13 +142,27 @@ begin
   //dmPdv.IbCon.Connected:=True;
   DBGrid1.Columns[0].FieldName := 'CODCLIENTE';
   DBGrid1.Columns[1].FieldName := 'NOMECLIENTE';
+  DBGrid1.Columns[2].FieldName := 'CNPJ';
   DBGrid1.Columns[0].Title.Caption:='Código';
   DBGrid1.Columns[1].Title.Caption:='Cliente';
+  DBGrid1.Columns[2].Title.Caption:='CPF/CNPJ';
   cNomeCliente:='';
   if (dmPdv.usaCurso = 0) then
   begin
     chCurso.Checked := False;
     chCurso.Visible := False;
+  end;
+end;
+
+procedure TfClienteBusca.RadioGroup2Click(Sender: TObject);
+begin
+  if RadioGroup2.ItemIndex = 0 then
+  begin
+    edCPF.EditMask := '999.999.999-99;1;_'
+  end;
+  if RadioGroup2.ItemIndex = 1 then
+  begin
+    edCPF.EditMask := '99.999.999/9999-99;1;_'
   end;
 end;
 
@@ -167,6 +187,11 @@ begin
     sql := ' WHERE STATUS = 0 AND REGIAO = 0';
   end;
 
+  if not ((edCPF.Text = '   .   .   -  ') or (edCPF.Text = '  .   .   /   -  ')) then
+  begin
+    sql := sql + ' AND CNPJ = ' + QuotedStr(edCPF.Text);
+  end;
+
   if edit1.Text <> '' then
   begin
     sql := sql + ' AND CODCLIENTE = ' + Edit1.Text;
@@ -182,6 +207,7 @@ begin
   dmPdv.sqBusca.Open;
   cNomeCliente := dmPdv.sqBusca.FieldByName('NOMECLIENTE').AsString;
   cCodCliente  := dmPdv.sqBusca.FieldByName('CODCLIENTE').AsInteger;
+  cCNPJ        := dmPdv.sqBusca.FieldByName('CNPJ').AsString;
 end;
 
 procedure TfClienteBusca.BuscaCliente;
@@ -193,6 +219,8 @@ begin
 
   sql := 'SELECT * FROM CLIENTES';
   sql := sql + ' WHERE CODCLIENTE = ' + IntToStr(cCodCliente);
+  if(cCNPJ <> '') then
+    sql := sql + ' AND CNPJ = ' + cCNPJ;
   sql := sql + ' AND STATUS = 1';
   dmPdv.sqBusca.SQL.Text := sql;
   dmPdv.sqBusca.Open;

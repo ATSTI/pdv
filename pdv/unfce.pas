@@ -1226,7 +1226,7 @@ var contaItens :integer;
   ncm_str: String;
   num_itens: Integer;
   icms_cst: String;
-  IBSCBS: TIBSCBS;
+  IBSCBS: TCSTIBSCBS;
   vNOTA_REFORMA : double;
   LCST   : TCSTIBSCBS;
 
@@ -2397,7 +2397,9 @@ begin
       //   exit;
       //if not(InputQuery('WebServices Eventos: Cancelamento', 'Justificativa', vAux)) then
       //   exit;
-    lblCancelamento.Caption := 'Chave ' + acbrnfe1.NotasFiscais.Items[0].NFe.procNFe.chNFe;
+
+     lblCancelamento.Caption := 'Chave ' + acbrnfe1.NotasFiscais.Items[0].NFe.procNFe.chDFe;
+
     //Copy(acbrnfe1.NotasFiscais.Items[0].NFe.infNFe.ID,4,44);
     //lblCancelamento.Caption := 'Chave' + acbrnfe1.NotasFiscais.Items[0].NFe.procNFe.chNFe;
     // Copy(acbrnfe1.NotasFiscais.Items[0].NFe.infNFe.ID,4,44);
@@ -2411,7 +2413,7 @@ begin
       infEvento.tpEvento := teCancelamento;
       infEvento.nSeqEvento := 1;
       infEvento.detEvento.xJust := edCancelamentoMotivo.Text;
-      infEvento.chNFe := acbrnfe1.NotasFiscais.Items[0].NFe.procNFe.chNFe;
+      infEvento.chNFe := acbrnfe1.NotasFiscais.Items[0].NFe.procNFe.chDFe;
       infEvento.detEvento.nProt := acbrnfe1.NotasFiscais.Items[0].NFe.procNFe.nProt;
       InfEvento.versaoEvento:='1.0';
     end;

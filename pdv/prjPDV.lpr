@@ -13,7 +13,7 @@ uses
   uClienteBusca, uSenhaNova, uPermissao,uPermissaoCX, uExcluirItem, uNfce, uabrircaixa,
   uCadeira, usangria, uAbrirCaixa2, uCursoBusca, uAlunoBusca, uComandaJuntar,
   uReceber, uEstoqueExecuta, uIntegracaoOdoo, uIntegraSimples, uMsg, usaldo,
-  umsgpromo, uimprsangria, uimprreforco;
+  umsgpromo, uimprsangria, uimprreforco,uprodutoprocAdm;
 
 {$R *.res}
 

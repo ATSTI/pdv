@@ -30,6 +30,7 @@ type
     BitBtn3: TBitBtn;
     BitBtn4: TBitBtn;
     BitBtn5: TBitBtn;
+    btnGerarCSV: TBitBtn;
     BitBtn9: TBitBtn;
     btnConfirma: TBitBtn;
     btnProcurar: TBitBtn;
@@ -67,6 +68,7 @@ type
     conOdoo: TPQConnection;
     pnCartoes: TPanel;
     rgSituacao: TRadioGroup;
+    SaveDialog1: TSaveDialog;
     sqlOdoo: TSQLQuery;
     sqlOdoocodrecebimento: TLongintField;
     sqlOdoodatarecebimento: TMemoField;
@@ -107,6 +109,7 @@ type
     procedure BitBtn4Click(Sender: TObject);
     procedure BitBtn5Click(Sender: TObject);
     procedure btnConfirmaClick(Sender: TObject);
+    procedure btnGerarCSVClick(Sender: TObject);
     procedure btnProcurarClick(Sender: TObject);
     procedure btnSairClick(Sender: TObject);
     procedure Button1Click(Sender: TObject);
@@ -120,7 +123,7 @@ type
       aRect: TRect; aState: TGridDrawState);
     procedure StringGrid1SelectCell(Sender: TObject; aCol, aRow: Integer;
       var CanSelect: Boolean);
-
+    procedure ExportarStringGridParaCSV(AGrid: TStringGrid; const ANomeArquivo: string);
   private
 
     rv_codForma: Integer;
@@ -142,6 +145,7 @@ implementation
 {$R *.lfm}
 
 { TfRecebimento }
+
 
 procedure TfRecebimento.Button1Click(Sender: TObject);
 begin
@@ -327,6 +331,53 @@ begin
   C := ACol;
 end;
 
+procedure TfRecebimento.ExportarStringGridParaCSV(AGrid: TStringGrid;
+  const ANomeArquivo: string);
+var
+  SL: TStringList;
+  Linha, Coluna: Integer;
+  LinhaTexto, ValorCelula: string;
+  Separador: Char;
+begin
+  if (AGrid = nil) or (AGrid.RowCount = 0) or (AGrid.ColCount = 0) then
+  begin
+    ShowMessage('StringGrid vazio. Nada para exportar.');
+    Exit;
+  end;
+
+  Separador := ';';
+  SL := TStringList.Create;
+  try
+    for Linha := 0 to AGrid.RowCount - 1 do
+    begin
+      LinhaTexto := '';
+      for Coluna := 0 to AGrid.ColCount - 1 do
+      begin
+        ValorCelula := AGrid.Cells[Coluna, Linha];
+
+        if (Pos(Separador, ValorCelula) > 0) or (Pos('"', ValorCelula) > 0) or
+           (Pos(#13, ValorCelula) > 0) or (Pos(#10, ValorCelula) > 0) then
+          ValorCelula := '"' + StringReplace(ValorCelula, '"', '""', [rfReplaceAll]) + '"';
+
+        if Coluna = 0 then
+          LinhaTexto := ValorCelula
+        else
+          LinhaTexto := LinhaTexto + Separador + ValorCelula;
+      end;
+      SL.Add(LinhaTexto);
+    end;
+
+    try
+      SL.SaveToFile(ANomeArquivo);
+    except
+      on E: Exception do
+        ShowMessage('Falha ao salvar o arquivo CSV: ' + E.Message);
+    end;
+  finally
+    SL.Free;
+  end;
+end;
+
 function TfRecebimento.enviar_caixa(valor_pago: Double; codRec: Integer
   ): Boolean;
 var insert_pag: String;
@@ -446,7 +497,7 @@ var
   jItemB : TJSONData;
   a , b , c , d ,e ,f , g ,h ,v,vTotal: String;
   object_name, field_name, field_value, object_type, object_items: String;
-  pJuros : string;
+  pJuros , msg_erro: string;
 begin
   if (edCodCliente.Text = '') then
   begin
@@ -471,6 +522,8 @@ begin
     StringGrid1.ColWidths[4]:= 100;
     StringGrid1.ColWidths[5]:= 100;
     StringGrid1.ColWidths[6]:= 100;
+    msg_erro := 'Criar Http';
+
     httpClient := TFPHttpClient.Create(Nil);
     postJson := TJSONObject.Create;
     try
@@ -483,17 +536,20 @@ begin
       postJson.Add('juro', edJuros.Text);
       postJson.Add('aml_id', pCod);
       fInteg := TfIntegracaoOdoo.Create(Self);
+      msg_erro := 'Logar no Sistema';
       httpClient := fInteg.logar();
       With httpClient do
       begin
         AddHeader('Content-Type', 'application/json');
         RequestBody := TStringStream.Create(postJson.AsJSON);
+        msg_erro := 'Executar a Consulta';
         responseData := Post(dmPdv.path_integra_url + '/contasconsulta');
         memoResult.Lines.Add(responseData);
       end;
       fInteg.Free;
       postJson.Free;
     except
+    ShowMessage('Ocorreu um erro na conexao do sistema :  '+ msg_erro);
     end;
   end;
   if (UpperCase(dmPdv.usoSistema) = 'ODOO') then
@@ -568,7 +624,9 @@ begin
           StringGrid1.Cells[1, StringGrid1.RowCount - 1] := e;
           StringGrid1.Cells[2, StringGrid1.RowCount - 1] := c;
           StringGrid1.Cells[3, StringGrid1.RowCount - 1] := d;
-          StringGrid1.Cells[4, StringGrid1.RowCount - 1] := FormatFloat('###0.00', StrToFloat(b));
+          StringGrid1.Cells[4, StringGrid1.RowCount - 1] := stringofchar(' ',10-length(FormatFloat('#,0.00',StrToFloat(b))))+FormatFloat(',0.00',StrToFloat(b));//FormatFloat('###0.00', StrToFloat(b));
+
+
           //StringGrid1.Cells[5, StringGrid1.RowCount - 1] := a;
           StringGrid1.Cells[5, StringGrid1.RowCount - 1] := FormatFloat('###0.00', StrToFloat(h));
           edTotalGeral.Caption:= FormatFloat('###0.00', total_odoo);
@@ -654,6 +712,9 @@ begin
  edPago.Text:= '0,00';
 
  btnProcurar.Enabled := False;
+
+
+
 end;
 
 procedure TfRecebimento.btnConfirmaClick(Sender: TObject);
@@ -1023,6 +1084,50 @@ begin
   end else
     rgSituacao.ItemIndex := 1;
   btnProcurar.Click;
+end;
+
+procedure TfRecebimento.btnGerarCSVClick(Sender: TObject);
+{begin
+
+// Exemplo 1: Salvando direto na pasta onde está o executável
+ExportarStringGridParaCSV(StringGrid1, ExtractFilePath(ParamStr(0)) + 'resultado_consulta.csv');
+ShowMessage('Arquivo CSV exportado com sucesso!');
+
+// Exemplo 2: Usando um TSaveDialog para o usuário escolher o local e nome do arquivo
+SaveDialog1.Filter := 'Arquivos CSV (*.csv)|*.csv';
+SaveDialog1.DefaultExt := 'csv';
+if SaveDialog1.Execute then
+begin
+  ExportarStringGridParaCSV(StringGrid1, SaveDialog1.FileName);
+  ShowMessage('Arquivo salvo em: ' + SaveDialog1.FileName);
+end;
+}
+var
+  NomeBase, CaminhoDireto, NomeArquivoDialog: string;
+begin
+  NomeBase := 'resultado_consulta_' + Trim(edCodCliente.Text) + '_' + Trim(edNomeCliente.Text) + '_'+ FormatDateTime('ddmmyyy_hhnnss', Now);
+
+  // Exemplo 1: Salvando direto na pasta onde está o executável
+  CaminhoDireto := IncludeTrailingPathDelimiter(ExtractFilePath(ParamStr(0))) + NomeBase + '.csv';
+  ExportarStringGridParaCSV(StringGrid1, CaminhoDireto);
+  ShowMessage('Arquivo CSV exportado com sucesso em:' + LineEnding + CaminhoDireto);
+
+  // Exemplo 2: Usando um TSaveDialog para o usuário escolher o local e nome do arquivo
+  SaveDialog1.Filter := 'Arquivos CSV (*.csv)|*.csv';
+  SaveDialog1.DefaultExt := 'csv';
+  SaveDialog1.FileName := NomeBase + '.csv';
+ {
+  if SaveDialog1.Execute then
+  begin
+    NomeArquivoDialog := SaveDialog1.FileName;
+    if LowerCase(ExtractFileExt(NomeArquivoDialog)) <> '.csv' then
+      NomeArquivoDialog := NomeArquivoDialog + '.csv';
+
+    ExportarStringGridParaCSV(StringGrid1, NomeArquivoDialog);
+    ShowMessage('Arquivo salvo em: ' + NomeArquivoDialog);
+  end;
+  }
+
 end;
 
 procedure TfRecebimento.BitBtn1Click(Sender: TObject);

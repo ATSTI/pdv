@@ -1658,6 +1658,18 @@ object fPDV_Rec: TfPDV_Rec
         TabOrder = 14
         Visible = False
       end
+      object Memo1: TMemo
+        Left = 72
+        Height = 136
+        Top = 358
+        Width = 464
+        Lines.Strings = (
+          'MemoImp'
+        )
+        ReadOnly = True
+        TabOrder = 15
+        Visible = False
+      end
     end
     object Panel3: TPanel
       Left = 660
@@ -3802,7 +3814,7 @@ object fPDV_Rec: TfPDV_Rec
       object BitBtn19: TBitBtn
         Left = 17
         Height = 60
-        Top = 448
+        Top = 257
         Width = 90
         Action = acCheque
         Font.CharSet = ANSI_CHARSET
@@ -4241,9 +4253,9 @@ object fPDV_Rec: TfPDV_Rec
         TabOrder = 8
       end
       object BitBtn23: TBitBtn
-        Left = 17
+        Left = 19
         Height = 60
-        Top = 256
+        Top = 446
         Width = 90
         Action = actionPix_Servipa
         Caption = 'Servipa'

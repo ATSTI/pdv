@@ -38,6 +38,7 @@ type
     BitBtn5: TBitBtn;
     BitBtn8: TBitBtn;
     BitBtn9: TBitBtn;
+    btnInativa: TButton;
     btnInfo: TBitBtn;
     btnNovo: TBitBtn;
     btnProdutoProc: TBitBtn;
@@ -109,6 +110,7 @@ type
     lblSenha: TLabel;
     Memo1: TMemo;
     Memo2: TMemo;
+    Memo3: TMemo;
     memoImp: TMemo;
     memoDevolucao: TMemo;
     MemoIntegra: TMemo;
@@ -166,6 +168,7 @@ type
     procedure BitBtn11Click(Sender: TObject);
     procedure BitBtn12Click(Sender: TObject);
     procedure BitBtn13Click(Sender: TObject);
+    procedure btnInativaClick(Sender: TObject);
     procedure btnProdutoProcClick(Sender: TObject);
     procedure BitBtn2Click(Sender: TObject);
     procedure BitBtn3Click(Sender: TObject);
@@ -206,9 +209,12 @@ type
     procedure Image3Click(Sender: TObject);
     procedure MenuItem10Click(Sender: TObject);
     procedure MenuItem13Click(Sender: TObject);
+    procedure MenuItem14Click(Sender: TObject);
     procedure MenuItem5Click(Sender: TObject);
     procedure MenuItem6Click(Sender: TObject);
     procedure MenuItem8Click(Sender: TObject);
+    procedure pnProdBuscaClick(Sender: TObject);
+    procedure pnTrocaPaint(Sender: TObject);
     procedure TIButton2Click(Sender: TObject);
     procedure Timer1Timer(Sender: TObject);
     procedure Timer2Timer(Sender: TObject);
@@ -275,7 +281,7 @@ var
 
 implementation
 
-uses updv_rec,udmpdv, uMovimentoProc, uProdutoProc, uIntegracaoOdoo,uAbrirCaixa2,uabrircaixa,usangria,umsgpromo;
+uses updv_rec,udmpdv, uMovimentoProc, uProdutoProc, uIntegracaoOdoo,uAbrirCaixa2,uabrircaixa,usangria,umsgpromo,uProdutoProcAdm;
 
 {$R *.lfm}
 
@@ -712,6 +718,59 @@ end;
 procedure TfPdv.BitBtn13Click(Sender: TObject);
 begin
   pnTroca.Visible := False;
+end;
+
+procedure TfPdv.btnInativaClick(Sender: TObject);
+var vcodpro : string;
+    vAtualizado , pCODBARRA : string;
+    vAtual ,vPrazo : double;
+begin
+  vcodpro := dmPdv.sqBusca.FieldByName('CODPRO').AsString;
+  vPrazo  := dmPdv.sqBusca.FieldByName('VALOR_PRAZO').AsFloat;
+  {
+  if(vPrazo <> 0.00)then
+  begin
+    ShowMessage('Somente Corrigir se Valor for 0,00');
+    exit;
+  end;
+ }
+ { if(edCorrigiPreco.Text = '0,00')then
+  begin
+    ShowMessage('Digitar o Valor a ser Corrigido');
+    edCorrigiPreco.SetFocus;
+    exit;
+  end;
+    if (dmPdv.precoLivre <> 'LIVRE') then
+    begin
+      fPermissao.Permissao_Fazer := 'PRECO';
+      fPermissao.ShowModal;
+    end;
+
+   if( fPermissao.nPode = 'NAO') then
+   begin
+     exit;
+   end;
+
+  DecimalSeparator := ',';
+  vAtual           := strParaFloat(edCorrigiPreco.Text);
+  DecimalSeparator := '.';
+  vAtualizado := FloatToStr(vAtual);
+  }
+  if MessageDlg('Confirma:', 'Confirma a Inativar o Produto : ',mtConfirmation,  [mbYes, mbNo],0) = mrYes then
+  begin
+
+    dmPdv.executaSql('UPDATE PRODUTOS SET USA = ' +  QuotedStr('N') +
+                     ' WHERE CODPRO  = ' + QuotedStr(vcodpro));
+
+    try
+      dmPdv.sTrans.Commit;
+    except
+      dmpdv.sTrans.Rollback;
+      ShowMessage('Produto Inativado');
+    end;
+  end;
+
+
 end;
 
 procedure TfPdv.acFecharExecute(Sender: TObject);
@@ -1249,6 +1308,12 @@ begin
      ShowMessage('Promoção Corrigida');
 end;
 
+procedure TfPdv.MenuItem14Click(Sender: TObject);
+begin
+  ShowMessage('Inativar produtos');
+end;
+
+
 procedure TfPdv.MenuItem5Click(Sender: TObject);
 begin
   if (statusPedido > 0) then
@@ -1271,6 +1336,17 @@ begin
   fRecebimento.ShowModal;
 end;
 
+procedure TfPdv.pnProdBuscaClick(Sender: TObject);
+begin
+
+end;
+
+procedure TfPdv.pnTrocaPaint(Sender: TObject);
+begin
+  TIButton2.Enabled:= True;
+  TIButton2.Caption:= 'Devolução / Troca ';
+end;
+
 procedure TfPdv.TIButton2Click(Sender: TObject);
 begin
   if (edMotivo.Text = '') then
@@ -1278,6 +1354,8 @@ begin
     ShowMessage('Informe o Motivo');
     exit;
   end;
+  TIButton2.Enabled:= False;
+  TIButton2.Caption:= 'Aguarde Finalizando ...';
   trocaDevolucao;
   btnNovo.Click;
   pnTroca.Visible := False;
@@ -2137,6 +2215,7 @@ begin
     ' WHERE CODMOVIMENTO  = ' + IntToStr(codMov));
 
   // criar uma compra pra finalizar esta entrada no estoque
+  {
   fCpr := TCompraCls.Create;
   Try
     dmPdv.sTrans.Active := True;
@@ -2165,6 +2244,49 @@ begin
   imprimirCupomTroca;
   if (dmPdv.CupomImp = 'Texto') then  // BARRA
     imprimirAcbr;
+  }
+  fCpr := TCompraCls.Create;
+    try
+      try
+        dmPdv.sTrans.Active := True;
+        fCpr.CodMov := codMov;
+        fCpr.Caixa := caixa_local;
+        fCpr.CodCCusto := caixa_local;
+        fCpr.CodFornecedor := 0;
+        fCpr.CodUsuario := codVendedor;
+        fCpr.CodComprador := codVendedor;
+        fCpr.DataCompra := Now;
+        fCpr.DataVcto := Now;
+        fCpr.Desconto := 0;
+        fCpr.NParcela := 1;
+        fCpr.NDoc := ch_cp;
+        fCpr.Valor := vTotGeral;
+        fCpr.NotaFiscal := num_cp;
+        fCpr.Serie := 'I';
+        fCpr.inserirCompra(0);
+
+        dmPdv.sTrans.Commit;
+      except
+        on E: Exception do
+        begin
+          if dmPdv.sTrans.Active then
+            dmPdv.sTrans.Rollback;
+          ShowMessage('Erro ao registrar a compra: ' + E.Message);
+          Exit; // Evita imprimir o cupom se a compra falhou
+        end;
+      end;
+    finally
+      fCpr.Free;
+    end;
+
+    if (dmPdv.CupomImp <> 'Texto') then
+      if not (DirectoryExists(ExtractFilePath(dmPdv.path_imp))) then
+        CreateDir(ExtractFilePath(dmPdv.path_imp));
+
+    imprimirCupomTroca;
+
+    if (dmPdv.CupomImp = 'Texto') then // BARRA
+      imprimirAcbr;
 
 
   // devolucao  odooo;

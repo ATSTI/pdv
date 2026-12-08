@@ -91,6 +91,7 @@ type
     lblParcela: TLabel;
     edValorPago: TMaskEdit;
     MemoImp: TMemo;
+    Memo1: TMemo;
     MenuItem1: TMenuItem;
     MenuItem2: TMenuItem;
     MenuItem3: TMenuItem;
@@ -205,7 +206,7 @@ var
   fPDV_Rec: TfPDV_Rec;
 
 implementation
-
+ uses uPdv;
 {$R *.lfm}
 
 { TfPDV_Rec }
@@ -313,6 +314,19 @@ begin;
   //Result := AnsiToUtf8(str);
   Result := str;
 end;
+
+function RemoveNumeros(const aText: string): string;
+var
+  Character: Char;
+begin
+  Result := '';
+  for Character in aText do
+  begin
+    if not CharInSet(Character, ['0'..'9']) then
+      Result := Result + Character;
+  end;
+end;
+
 
 procedure TfPDV_Rec.calcula_total(tipo: string);
 var
@@ -578,6 +592,11 @@ begin
       Exit;
     end;
     fVnd.Free;
+  end;
+  if(vCodVenda = 0 )then
+  begin
+    ShowMessage('Erro Na Gravação da Venda');
+    exit;
   end;
   if (dmPdv.sqGenerator.Active) then
     dmPdv.sqGenerator.Close;
@@ -915,6 +934,401 @@ begin
 
 end;
 
+{ teste salvar no memo 29/10/2026 Manoel
+procedure TfPDV_Rec.imprimirTxt();
+const
+  c10cpi = #18;
+  c12cpi = #27#77;
+  c17cpi = #15;
+  c14cpi = #27#103;
+  cIExpandido = #14;
+  cFExpandido = #20;
+var
+  IMPRESSORA: TextFile;
+  lFile   : TStringList;
+  i      : Integer;
+  logradouro: String;
+  cep: String;
+  fone: String;
+  clientecupom: string;
+  texto3: String;
+  texto6: String;
+  produto_cupomf: String;
+  linhaTxt : String;
+  prazo : String;
+  totalP: Double;
+  totalD: Double;
+  ItemDesc: Double;
+  totalR: Double;
+
+  // Procedure auxiliar para escrever na impressora e salvar no Memo ao mesmo tempo
+  procedure GravarLinha(const Texto: string = '');
+  begin
+    Writeln(IMPRESSORA, Texto);
+    fPdv.Memo3.Lines.Add(Texto);
+  end;
+
+begin
+  // Limpa o memo antes de iniciar uma nova impressão
+  fPdv.Memo3.Clear;
+
+  v_log := 'Log de impressão - ';
+  if (not sqPagamento.Active) then
+     sqPagamento.Open;
+  v_log := 'Log de impressão 1 ';
+  prazo := 'N';
+  totalP := 0;
+  totalD := 0;
+  totalR := 0;
+  sqPagamento.First;
+  while not sqPagamento.Eof do
+  begin
+    totalR += sqPagamentoVALOR_PAGO.AsFloat;
+    totalD += sqPagamentoDESCONTO.AsFloat;
+    if Trim(sqPagamentoFORMA_PGTO.AsString) = '4' then
+      prazo := 'S';
+    sqPagamento.Next;
+  end;
+  v_log := 'Log de impressão 2 ';
+  totalP := totalR + totalD;
+  if (not dmPdv.sqEmpresa.Active) then
+    dmPdv.sqEmpresa.Open;
+  v_log := 'Log de impressão 3 ';
+
+  {----- aqui monto o endereço-----}
+  logradouro := '  ' + dmPdv.sqEmpresaENDERECO.Value +
+     ', ' + dmPdv.sqEmpresaBAIRRO.Value;
+  cep :=  '  ' + dmPdv.sqEmpresaCIDADE.Value + ' - ' + dmPdv.sqEmpresaUF.Value +
+  ' - ' + dmPdv.sqEmpresaCEP.Value;
+  fone := '  (19)' + dmPdv.sqEmpresaFONE.Value + ' / ' + dmPdv.sqEmpresaFONE_1.Value +
+  ' / ' + dmPdv.sqEmpresaFONE_2.Value;
+
+  {------------------------DADOS DO CLIENTE--------------------------}
+  clientecupom := '  ' + IntToStr(vCliente) + '-' + RemoveAcento(vClienteNome);
+  dmPdv.sqLancamentos.Close;
+  dmPdv.sqLancamentos.Params.ParamByName('PMOV').AsInteger := vCodMovimento;
+  dmPdv.sqLancamentos.Open;
+
+  v_log := 'Log de impressão - criando lFile ';
+  lFile := TStringList.Create;
+  if ((dmPdv.CupomImp = 'Texto') or (dmPdv.CupomImp = 'DB')) then
+  begin
+    v_log := 'Log portaImp - ' + dmPdv.portaIMP;
+    AssignFile(IMPRESSORA, dmPdv.portaIMP);
+  end
+  else begin
+    v_log := 'Log path_imp - ' + dmPdv.path_imp;
+    AssignFile(IMPRESSORA, dmPdv.path_imp);
+  end;
+
+  v_log := 'Log abrindo cupom.txt ' + dmpdv.path_exe + 'cupom.txt';
+  try
+    Rewrite(IMPRESSORA);
+    lFile.LoadFromFile(dmpdv.path_exe + 'cupom.txt');
+    for i:=0 to lFile.Count-1 do
+    begin
+      v_log := 'Log lendo cupom.txt ';
+      linhaTxt := Copy(lFile[i],0,1);
+      if lFile[i] = 'empresa' then
+        GravarLinha(RemoveAcento(Format('  %-36s',[dmPdv.sqEmpresaRAZAO.Value])))
+      else if lFile[i] = 'logradouro' then
+        GravarLinha(logradouro)
+      else if lFile[i] = 'cep' then
+        GravarLinha(cep)
+      else if lFile[i] = 'fone' then
+      begin
+        GravarLinha(fone);
+      end
+      else if lFile[i] = 'linha' then
+      begin
+        GravarLinha('');
+      end
+      else if lFile[i] = 'usuario' then
+      begin
+        GravarLinha('Usuario: ' + dmpdv.nomeLogado);
+        GravarLinha('Vendedor: ' + RemoveAcento(edVendedor.Text));
+      end
+      else if ((lFile[i] = 'cliente') or (lFile[i] = 'clientecompleto')) then
+      begin
+        if lFile[i] = 'clientecompleto' then
+        begin
+          dmPdv.qsCliente.Close;
+          dmPdv.qsCliente.Params.ParamByName('ID').AsInteger := vCliente;
+          dmPdv.qsCliente.Open;
+          if dmPdv.qsCliente.IsEmpty then
+          begin
+            GravarLinha(clientecupom);
+          end
+          else begin
+            clientecupom := '  ' + IntToStr(vCliente) + '-' + RemoveAcento(vClienteNome);
+            GravarLinha(clientecupom);
+            clientecupom := ' Doc.: ' + dmPdv.qsClienteCNPJ.AsString + ', ' + dmPdv.qsClienteINSCESTADUAL.AsString;
+            GravarLinha(clientecupom);
+            clientecupom := ' End.: ' + dmPdv.qsClienteLOGRADOURO.AsString + ', ' + dmPdv.qsClienteNUMERO.AsString;
+            GravarLinha(clientecupom);
+            clientecupom := ' ' + dmPdv.qsClienteBAIRRO.AsString + ', ' + dmPdv.qsClienteCIDADE.AsString + ', ' + dmPdv.qsClienteUF.AsString;
+            GravarLinha(clientecupom);
+            clientecupom :=  ' ' + dmPdv.qsClienteDDD.AsString + '-' + dmPdv.qsClienteTELEFONE.AsString;
+            GravarLinha(clientecupom);
+          end;
+        end
+        else begin
+          GravarLinha(clientecupom);
+        end;
+      end
+      else if lFile[i] = 'doc' then
+        GravarLinha('  ' + FormatDateTime('dd/mm/yyyy hh:MM:ss', Now) +
+          ' Pedido :' + IntToStr(vCodMovimento) + '/' + label11.Caption)
+      else if lFile[i] = 'itens' then
+      begin
+        while not dmPdv.sqLancamentos.Eof do
+        begin
+          dmPdv.sqLancamentos.RecordCount;
+          ItemDesc := 0;
+          if not dmPdv.sqLancamentosVALOR_DESCONTO.IsNull then
+             ItemDesc := dmPdv.sqLancamentosVALOR_DESCONTO.AsFloat;
+          texto3 := '';
+          texto6 := '  ';
+          texto3 := texto3 + Format('        %-2s',[dmPdv.sqLancamentosUNIDADEMEDIDA.Value]);
+          texto3 := texto3 + Format('    %6.3n',[dmPdv.sqLancamentosQUANTIDADE.AsFloat]);
+          texto3 := texto3 + Format(' %6.2n',[dmPdv.sqLancamentosPRECO.AsFloat]);
+          if ItemDesc > 0 then
+            texto3 := texto3 + Format(' %6.2n',[ItemDesc]);
+          texto3 := texto3 + Format('   %6.2n',[dmPdv.sqLancamentosVALTOTAL.value-ItemDesc]);
+
+          produto_cupomf := trim(RemoveAcento(dmPdv.sqLancamentosCODPRO.Value)) + '-' + trim(RemoveAcento(dmPdv.sqLancamentosDESCPRODUTO.Value));
+          texto6 := texto6 + '  ' + Copy(produto_cupomf, 0, dmPdv.tamanhoLinha);
+          GravarLinha(texto6);
+          if (length(produto_cupomf)>dmPdv.tamanhoLinha) then
+          begin
+            texto6 := '' + Copy(produto_cupomf, dmPdv.tamanhoLinha+1, dmPdv.tamanhoLinha*2);
+            GravarLinha(texto6);
+          end;
+          GravarLinha(texto3);
+          dmPdv.sqLancamentos.next;
+        end;
+      end
+      else if linhaTxt = 'P' then
+      begin
+        sqPagamento.First;
+        while not sqPagamento.Eof do
+        begin
+          GravarLinha('R$ ' + FormatFloat('#,,,0.00',sqPagamentoVALOR_PAGO.AsFloat) +
+             ' - ' + RemoveAcento(sqPagamentoN_DOC.AsString));
+          sqPagamento.Next;
+        end;
+      end
+      else if linhaTxt = 'D' then
+      begin
+        if (totalD > 0) then
+        begin
+          linhaTxt := '   T. Bruto' + Copy(lFile[i],13,Length(lFile[i])-1);
+          GravarLinha(linhaTxt + FormatFloat('#,,,0.00', totalP));
+
+          linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+          GravarLinha(linhaTxt + FormatFloat('#,,,0.00', totalD));
+        end;
+      end
+      else if linhaTxt = 'T' then
+      begin
+        linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+        GravarLinha(linhaTxt + FormatFloat('#,,,0.00', totalR));
+      end
+      else if linhaTxt = 'Z' then
+      begin
+        linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+        GravarLinha(linhaTxt +
+           FormatFloat('#,,,0.00',totalR + sqPagamentoTROCO.AsFloat) +
+           ' - Troco : ' + FormatFloat('#,,,0.00',sqPagamentoTROCO.AsFloat));
+      end
+      else if linhaTxt = 'V' then
+      begin
+        linhaTxt := 'Pedido: ' + IntToStr(dmPdv.sqLancamentosCODMOVIMENTO.AsInteger);
+        GravarLinha(linhaTxt);
+      end
+      else if linhaTxt = 'C' then
+      begin
+        linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+        GravarLinha(chr(27)+chr(109));
+      end
+      else if linhaTxt = '1' then
+      begin
+      end
+      else if linhaTxt = '2' then
+      begin
+      end
+      else if linhaTxt = '3' then
+      begin
+      end
+      else if linhaTxt = '4' then
+      begin
+      end
+      else
+        GravarLinha(lFile[i]);
+    end;
+
+    // CUPOM PRAZO
+    if prazo = 'S' then
+    begin
+      i := 0;
+      for i:=0 to lFile.Count-1 do
+      begin
+        linhaTxt := Copy(lFile[i],0,1);
+        if lFile[i] = 'empresa' then
+          GravarLinha(RemoveAcento(Format('  %-36s',[dmPdv.sqEmpresaRAZAO.Value])))
+        else if lFile[i] = 'logradouro' then
+          GravarLinha(logradouro)
+        else if lFile[i] = 'cep' then
+          GravarLinha(cep)
+        else if lFile[i] = 'fone' then
+        begin
+          GravarLinha(fone);
+        end
+        else if lFile[i] = 'linha' then
+        begin
+          GravarLinha('');
+        end
+        else if lFile[i] = 'usuario' then
+        begin
+          GravarLinha('Usuario: ' + dmpdv.nomeLogado);
+          GravarLinha('Vendedor: ' + RemoveAcento(edVendedor.Text));
+        end
+        else if ((lFile[i] = 'cliente') or (lFile[i] = 'clientecompleto')) then
+        begin
+          clientecupom := '  ' + IntToStr(vCliente) + '-' + RemoveAcento(vClienteNome);
+          GravarLinha(clientecupom);
+        end
+        else if lFile[i] = 'doc' then
+          GravarLinha('  ' + FormatDateTime('dd/mm/yyyy hh:MM:ss', Now) + ' Pedido : ' + IntToStr(vCodMovimento))
+        else if lFile[i] = 'itens' then
+        begin
+          dmPdv.sqLancamentos.First;
+          while not dmPdv.sqLancamentos.Eof do
+          begin
+            dmPdv.sqLancamentos.RecordCount;
+            texto3 := '';
+            texto6 := '  ';
+            texto3 := texto3 + Format('                %-2s',[dmPdv.sqLancamentosUNIDADEMEDIDA.Value]);
+            texto3 := texto3 + Format('    %6.2n',[dmPdv.sqLancamentosQUANTIDADE.AsFloat]);
+            texto3 := texto3 + Format(' %6.2n',[dmPdv.sqLancamentosPRECO.AsFloat]);
+            texto3 := texto3 + Format('   %6.2n',[dmPdv.sqLancamentosVALTOTAL.value]);
+
+            produto_cupomf := trim(RemoveAcento(dmPdv.sqLancamentosCODPRO.Value)) + '-' + trim(RemoveAcento(dmPdv.sqLancamentosDESCPRODUTO.Value));
+            texto6 := texto6 + '  ' + Copy(produto_cupomf, 0, dmPdv.tamanhoLinha);
+            GravarLinha(texto6);
+            if (length(produto_cupomf)>dmPdv.tamanhoLinha) then
+            begin
+              texto6 := '    ' + Copy(produto_cupomf, dmPdv.tamanhoLinha+1, dmPdv.tamanhoLinha*2);
+              GravarLinha(texto6);
+            end;
+            GravarLinha(texto3);
+            dmPdv.sqLancamentos.next;
+          end;
+        end
+        else if linhaTxt = 'D' then
+        begin
+          if (totalD > 0) then
+          begin
+            linhaTxt := '   T. Bruto' + Copy(lFile[i],13,Length(lFile[i])-1);
+            GravarLinha(linhaTxt + FormatFloat('#,,,0.00', totalP));
+
+            linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+            GravarLinha(linhaTxt + FormatFloat('#,,,0.00', totalD));
+          end;
+        end
+        else if linhaTxt = 'T' then
+        begin
+          linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+          GravarLinha(linhaTxt + FormatFloat('#,,,0.00', totalR));
+        end
+        else if linhaTxt = 'V' then
+        begin
+          linhaTxt := 'Pedido: ' + IntToStr(dmPdv.sqLancamentosCODMOVIMENTO.AsInteger);
+          GravarLinha(linhaTxt);
+        end
+        else if linhaTxt = 'Z' then
+        begin
+        end
+        else if linhaTxt = '1' then
+        begin
+          linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+          GravarLinha(linhaTxt);
+        end
+        else if linhaTxt = '2' then
+        begin
+          linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+          GravarLinha(linhaTxt);
+        end
+        else if linhaTxt = '3' then
+        begin
+          linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+          GravarLinha(linhaTxt);
+        end
+        else if linhaTxt = '4' then
+        begin
+          linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+          GravarLinha(linhaTxt);
+        end
+        else if linhaTxt = 'C' then
+        begin
+          linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
+          GravarLinha(chr(27)+chr(109));
+        end
+        else
+          GravarLinha(lFile[i]);
+      end;
+
+      linhaTxt := 'P';
+      if linhaTxt = 'P' then
+      begin
+        sqPagamento.First;
+        GravarLinha('Forma de Pagamento');
+        while not sqPagamento.Eof do
+        begin
+          GravarLinha('R$ ' + FormatFloat('#,,,0.00',sqPagamentoVALOR_PAGO.AsFloat) +
+          ' - ' + RemoveAcento(sqPagamentoN_DOC.AsString));
+          sqPagamento.Next;
+        end;
+      end;
+    end;
+
+  finally
+    GravarLinha('-');
+    CloseFile(IMPRESSORA);
+    lFile.Free;
+  end;
+
+  v_log := 'Log Impressao: ';
+  v_log += 'conf Cupom: ' + dmPdv.CupomImp;
+  if (dmPdv.CupomImp = 'BD') then
+  begin
+    lFile := TStringList.Create;
+    try
+      v_log += ', PathIMP: ' + dmPdv.path_imp;
+      lFile.LoadFromFile(dmPdv.path_imp);
+      texto6 := lFile.Text;
+    finally
+      lFile.Free;
+    end;
+    try
+      texto6 := 'INSERT INTO AVISOS (CODAVISOS, TIPO, DESCRICAO) VALUES ('+
+        'GEN_ID(GEN_AVISOS, 1), ' + QuotedStr(dmPdv.MICRO) + ', ' +
+        QuotedStr(texto6) + ')';
+      dmPdv.IbCon.ExecuteDirect(texto6);
+      v_log += ', SQL: ' +texto6;
+      dmPdv.sTrans.Commit;
+    except
+      on dmPdv: EDatabaseError do
+      begin
+        MessageDlg('Error','Erro na conexao com a base de dados, erro : ' +
+          dmPdv.Message,mtError,[mbOK],0);
+      end;
+    end;
+  end;
+end;
+  Fim teste salvar Memo Manoel }
+
+
 procedure TfPDV_Rec.imprimirTxt();
 const
 c10cpi = #18;
@@ -1011,8 +1425,9 @@ begin
       end
       else if lFile[i] = 'usuario' then
       begin
-        Writeln(impressora, 'Usuario: ' + dmpdv.nomeLogado);
-        Writeln(impressora, 'Vendedor: ' + RemoveAcento(edVendedor.Text));
+        //Writeln(impressora, 'Usuario: ' + dmpdv.nomeLogado);
+        //Writeln(impressora, 'Vendedor: ' + RemoveAcento(edVendedor.Text));
+        Writeln(impressora, 'Usuario: ' + dmpdv.nomeLogado + ' - Vendedor: ' + RemoveAcento(edVendedor.Text));
       end
       else if ((lFile[i] = 'cliente') or (lFile[i] = 'clientecompleto')) then
       begin
@@ -1054,7 +1469,7 @@ begin
           if not dmPdv.sqLancamentosVALOR_DESCONTO.IsNull then
               ItemDesc := dmPdv.sqLancamentosVALOR_DESCONTO.AsFloat;
           texto3 := '';
-          texto6 := '  ';
+          texto6 := '';
           texto3 := texto3 + Format('       %-2s',[dmPdv.sqLancamentosUNIDADEMEDIDA.Value]);
           texto3 := texto3 + Format('    %6.3n',[dmPdv.sqLancamentosQUANTIDADE.AsFloat]);
           texto3 := texto3 + Format(' %6.2n',[dmPdv.sqLancamentosPRECO.AsFloat]);
@@ -1063,7 +1478,7 @@ begin
           texto3 := texto3 + Format('   %6.2n',[dmPdv.sqLancamentosVALTOTAL.value-ItemDesc]);
           //produto_cupomf := trim(RemoveAcento(dmPdv.sqLancamentosDESCPRODUTO.Value));
           produto_cupomf := trim(RemoveAcento(dmPdv.sqLancamentosCODPRO.Value)) + '-' + trim(RemoveAcento(dmPdv.sqLancamentosDESCPRODUTO.Value));
-          texto6 := texto6 + '  ' + Copy(produto_cupomf, 0, dmPdv.tamanhoLinha);       //descrição do produto
+          texto6 := texto6 + Copy(produto_cupomf, 0, dmPdv.tamanhoLinha);       //descrição do produto
           //Writeln(Impressora,c14cpi, texto6); // VS
           Writeln(Impressora, texto6);
           if (length(produto_cupomf)>dmPdv.tamanhoLinha) then
@@ -1083,7 +1498,7 @@ begin
         while not sqPagamento.Eof do
         begin
           Writeln(Impressora, 'R$ ' + FormatFloat('#,,,0.00',sqPagamentoVALOR_PAGO.AsFloat) +
-             ' - ' + RemoveAcento(sqPagamentoN_DOC.AsString));
+             ' - ' + RemoveNumeros(sqPagamentoN_DOC.AsString));
           sqPagamento.Next;
         end;
       end
@@ -1118,7 +1533,7 @@ begin
       else if linhaTxt = 'C' then
       begin
         linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
-        Writeln(Impressora, chr(27)+chr(109));
+        //Writeln(Impressora, chr(27)+chr(109)); 03/11/2026
       end
       else if linhaTxt = '1' then
       begin
@@ -1136,7 +1551,7 @@ begin
         Writeln(Impressora,lFile[i]);
 
     end;
-
+      Writeln(Impressora, chr(27)+chr(109));  //03/11/2026
 
     // CUPOM PRAZO
     if prazo = 'S' then
@@ -1161,8 +1576,9 @@ begin
         end
         else if lFile[i] = 'usuario' then
         begin
-          Writeln(impressora, 'Usuario: ' + dmpdv.nomeLogado);
-          Writeln(impressora, 'Vendedor: ' + RemoveAcento(edVendedor.Text));
+          //Writeln(impressora, 'Usuario: ' + dmpdv.nomeLogado);
+          //Writeln(impressora, 'Vendedor: ' + RemoveAcento(edVendedor.Text));
+          Writeln(impressora, 'Usuario: ' + dmpdv.nomeLogado + ' - Vendedor: ' + RemoveAcento(edVendedor.Text));
         end
         else if ((lFile[i] = 'cliente') or (lFile[i] = 'clientecompleto')) then
         begin
@@ -1178,14 +1594,14 @@ begin
           begin
             dmPdv.sqLancamentos.RecordCount;
             texto3 := '';
-            texto6 := '  ';
+            texto6 := '';
             texto3 := texto3 + Format('                %-2s',[dmPdv.sqLancamentosUNIDADEMEDIDA.Value]);
             texto3 := texto3 + Format('    %6.2n',[dmPdv.sqLancamentosQUANTIDADE.AsFloat]);
             texto3 := texto3 + Format(' %6.2n',[dmPdv.sqLancamentosPRECO.AsFloat]);
             texto3 := texto3 + Format('   %6.2n',[dmPdv.sqLancamentosVALTOTAL.value]);
             //produto_cupomf := trim(dmPdv.sqLancamentosDESCPRODUTO.Value);
             produto_cupomf := trim(RemoveAcento(dmPdv.sqLancamentosCODPRO.Value)) + '-' + trim(RemoveAcento(dmPdv.sqLancamentosDESCPRODUTO.Value));
-            texto6 := texto6 + '  ' + Copy(produto_cupomf, 0, dmPdv.tamanhoLinha);       //descrição do produto
+            texto6 := texto6 + Copy(produto_cupomf, 0, dmPdv.tamanhoLinha);       //descrição do produto
             Writeln(Impressora, texto6);
             if (length(produto_cupomf)>dmPdv.tamanhoLinha) then
             begin
@@ -1243,11 +1659,13 @@ begin
           linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
           Writeln(Impressora, linhaTxt);
         end
+        //   03/11/20626
         else if linhaTxt = 'C' then
         begin
           linhaTxt := Copy(lFile[i],2,Length(lFile[i])-1);
-          Writeln(Impressora, chr(27)+chr(109));
+          //Writeln(Impressora, chr(27)+chr(109));  03/11/2026
         end
+
         else
           Writeln(Impressora,lFile[i]);
       end;
@@ -1263,7 +1681,7 @@ begin
         while not sqPagamento.Eof do
         begin
           Writeln(Impressora, 'R$ ' + FormatFloat('#,,,0.00',sqPagamentoVALOR_PAGO.AsFloat) +
-          ' - ' + RemoveAcento(sqPagamentoN_DOC.AsString));
+          ' - ' + RemoveNumeros(sqPagamentoN_DOC.AsString));
           sqPagamento.Next;
 
         end;
@@ -1276,11 +1694,13 @@ begin
 
   finally
 
-   // Writeln(Impressora, '.');
-   // Writeln(Impressora, '.' );
-   // Writeln(Impressora, '.');
-   // Writeln(Impressora, '.' );
-    Writeln(Impressora, '-' );
+    Writeln(Impressora, '.');
+    Writeln(Impressora, '.' );
+    Writeln(Impressora, '.');
+    Writeln(Impressora, '.' );
+    Writeln(Impressora, '<->' );
+    Writeln(Impressora, chr(27)+chr(109));    //03/11/2026
+
     CloseFile(IMPRESSORA);
 
 
@@ -1315,6 +1735,8 @@ begin
   end;
 
 end;
+
+
 
 procedure TfPDV_Rec.imprimirTxtOutro();
 var
