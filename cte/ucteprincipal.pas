@@ -1461,7 +1461,7 @@ begin
         2: infCTe.versao := 4.0;
       end;
 
-      ACBrCTe1.Conhecimentos.Add;
+   //   ACBrCTe1.Conhecimentos.Add;
 
       with ACBrCTe1.Conhecimentos.Items[ACBrCTe1.Conhecimentos.Count - 1].CTe.infCTeNorm.rodo do
       begin
@@ -1718,6 +1718,8 @@ begin
      Emit.CRT := crtSimplesExcessoReceita;
    if dmPdv.sqEmpresaCRT.AsInteger = 2 then
      Emit.CRT := crtRegimeNormal;
+   if dmPdv.sqEmpresaCRT.AsInteger = 4 then
+     Emit.CRT := crtSimplesNacionalMEI;
 
     Emit.xNome := dmPdv.sqEmpresaRAZAO.AsString;
     Emit.xFant := dmPdv.sqEmpresaEMPRESA.AsString;
@@ -1757,10 +1759,10 @@ begin
 
       Rem.EnderReme.cMun := CodigoMunicipio;
       Rem.EnderReme.xMun := edtRemCidade.Text;
-      Rem.EnderReme.CEP :=  StrToInt(LimparString(edtRemCep.Text,'-')); //StrToIntDef(edtRemCep.Text, 0); 199
+      Rem.EnderReme.CEP :=  StrToInt(LimparString(edtRemCep.Text,'-'));
       Rem.EnderReme.UF := Trim(edtRemUF.Text);
-      Rem.EnderReme.cPais := 1058 ; ///  manoel DM_CTA.PessoaFJCodigoPais.AsInteger;
-      Rem.EnderReme.xPais := 'BRASIL' ; /// manoel DM_CTA.PessoaFJPais.AsString;
+      Rem.EnderReme.cPais := 1058 ;
+      Rem.EnderReme.xPais := 'BRASIL' ;
 
 
       if copy(edtRemCNPJ.Text,10,4)<>'0000'
@@ -1775,7 +1777,7 @@ begin
       end;
 
       Rem.IE:=IE;
-      Rem.fone:= edtRemFone.Text; // manoel trocar depois quando tive endereço
+      Rem.fone:= edtRemFone.Text;
 
     end;
 
@@ -1800,7 +1802,7 @@ begin
      begin
        chave := dmCte.sqNFeCHAVE.AsString;
        PIN := dmCte.sqNFePIN.AsString;
-       dPrev := StrToDate(FormatDateTime('dd/mm/yyyy',dmCte.sqNFeDPREV.Value)); //dm.cdsNFeDPREV.AsString;  antes dmCte.sqNFeDPREV.Value; // ;
+       dPrev := StrToDate(FormatDateTime('dd/mm/yyyy',dmCte.sqNFeDPREV.Value));
      end;
      dmCte.sqNFe.Next;
    end;
@@ -1809,32 +1811,6 @@ begin
      0: Ide.indGlobalizado :=tiSim;
      1: Ide.indGlobalizado :=tiNao;
    end;
-   // Lazarus-Cte
-   {
-    if(fNF.edtNFserie.Text <> '') then
-    begin
-      with infCTeNorm.infDoc.infNF.Add do
-      begin
-        nRoma := fNF.edtNFRoma.Text;
-        nPed  := fNF.edtNFNumP.Text;
-        serie := fNF.edtNFserie.Text;
-        nDoc  := fNF.edtNFNum.Text;
-
-        // case comboNFModelo.ItemIndex of     FALTA AQUI 08/11/2013
-
-        dEmi  := StrToDate(fNF.dataNFEmi.Text); //  DM_CNT.NotasEmissaoNF.AsDateTime;
-        vBC   := StringToFloat(Format('%8.2f', [fNF.valNFBase.Value])); //RoundTo(DM_CNT.NotasValorBCICMS.AsFloat, -2);
-        vICMS := StringToFloat(Format('%8.2f', [fNF.valNFICMS.Value]));//RoundTo(DM_CNT.NotasValorICMS.AsFloat, -2);
-        vBCST := StringToFloat(Format('%8.2f', [fNF.valNFBaseST.Value])); //RoundTo(DM_CNT.NotasValorBCICMSST.AsFloat, -2);
-        vST   := StringToFloat(Format('%8.2f', [fNF.valNFICMSST.Value])); //RoundTo(DM_CNT.NotasValorICMSST.AsFloat, -2);
-        vProd := StringToFloat(Format('%8.2f', [fNF.valNFValProd.Value])); //RoundTo(DM_CNT.NotasValorProdutos.AsFloat, -2);
-        vNF   := StringToFloat(Format('%8.2f', [fNF.valNFValor.Value]));//RoundTo(DM_CNT.NotasValorNF.AsFloat, -2);
-        nCFOP := StrToInt(fNF.edtNFCFOP.Text); //DM_CNT.NotasCFOPNF.AsInteger;
-        nPeso := StringToFloat(Format('%8.2f', [fNF.valNFPeso.Value])); //RoundTo(DM_CNT.NotasPesoKg.AsFloat, -2);
-        PIN   := fNF.edtNFPin.Text; //DM_CNT.NotasPinSuframa.AsString;
-      end
-    end;
-    }
 
     // Lazarus-Cte
     // aba Remetente fim
@@ -1923,7 +1899,7 @@ begin
       end;
 
       Exped.IE:=IE;
-      Exped.fone:= edtExpFone.Text;// DM_CTA.PessoaFJTelefone.AsString;
+      Exped.fone:= edtExpFone.Text;
       except
         ShowMessage('Verifique informações Expedidor, está marcado que tem.');
       end;
@@ -1933,19 +1909,19 @@ begin
 
     if (rgRec.ItemIndex = 0)then
     begin
-      Receb.xNome:= edtRecRazao.Text;// DM_CTA.PessoaFJRSocial.AsString;
-      Receb.EnderReceb.xLgr:= edtRecEnd.Text;// DM_CTA.PessoaFJEndereco.AsString;
-      Receb.EnderReceb.nro:= Trim(edtRecNum.Text);// DM_CTA.PessoaFJNumero.AsString;
-      Receb.EnderReceb.xCpl:= edtRecComp.Text;// DM_CTA.PessoaFJComplemento.AsString;
-      Receb.EnderReceb.xBairro:= edtRecBairro.Text;// DM_CTA.PessoaFJBairro.AsString;
+      Receb.xNome:= edtRecRazao.Text;
+      Receb.EnderReceb.xLgr:= edtRecEnd.Text;
+      Receb.EnderReceb.nro:= Trim(edtRecNum.Text);
+      Receb.EnderReceb.xCpl:= edtRecComp.Text;
+      Receb.EnderReceb.xBairro:= edtRecBairro.Text;
 
       CodigoMunicipio:= StrToInt(LimparString(edtRecCodCidade.Text,'-'));
       Receb.EnderReceb.cMun:=CodigoMunicipio;
-      Receb.EnderReceb.xMun:= edtRecCidade.Text;// DM_CTA.PessoaFJCidade.AsString;
-      Receb.EnderReceb.CEP:= StrToInt(LimparString(edtRecCep.Text,'-')); //StrToIntDef(edtRecCep.Text, 0); 199
-      Receb.EnderReceb.UF:= Trim(edtRecUF.Text);// DM_CTA.PessoaFJEstado.AsString;
-      Receb.EnderReceb.cPais:= 1058 ; //DM_CTA.PessoaFJCodigoPais.AsInteger;
-      Receb.EnderReceb.xPais:= 'BRASIL' ; //DM_CTA.PessoaFJPais.AsString;
+      Receb.EnderReceb.xMun:= edtRecCidade.Text;
+      Receb.EnderReceb.CEP:= StrToInt(LimparString(edtRecCep.Text,'-'));
+      Receb.EnderReceb.UF:= Trim(edtRecUF.Text);
+      Receb.EnderReceb.cPais:= 1058 ;
+      Receb.EnderReceb.xPais:= 'BRASIL' ;
 
       if copy(edtRecCNPJ.Text,10,4)<>'0000'
       then begin
@@ -1959,7 +1935,7 @@ begin
       end;
 
       Receb.IE:=IE;
-      Receb.fone:= edtRecFone.Text; /// DM_CTA.PessoaFJTelefone.AsString;
+      Receb.fone:= edtRecFone.Text;
     end;
 
      // ABA Serviços e Impostos
@@ -1973,7 +1949,7 @@ begin
       dmCte.sqComp.Params[0].AsInteger := val_genCte;
       dmCte.sqComp.Open;
     end;
-    dmCte.sqComp.First;  //14/12/2022 MANOEL
+    dmCte.sqComp.First;
     while( not dmCte.sqComp.Eof) do begin
       with vPrest.comp.Add do
       begin
@@ -1983,26 +1959,21 @@ begin
       dmCte.sqComp.Next;
     end;
 
-
-    //  Docs Anterior 15/08/19
     if ((edtAntCHCTE.Text <> '') and (rgTiposCte.ItemIndex = 0)) then
     begin
       with infCTeNorm.docAnt.emiDocAnt.Add do
       begin
-        CNPJCPF  := edtAntCNPJ.Text;  // '31776232000160';
-        xNome    := edtAntNome.Text; //'TRANS MOINHOS LOGISTICA LTDA';
-        uf       := edtAntUF.Text;    // 'PR';
-        ie       := edtAntIE.Text;  //'9079516349';
+        CNPJCPF  := edtAntCNPJ.Text;
+        xNome    := edtAntNome.Text;
+        uf       := edtAntUF.Text;
+        ie       := edtAntIE.Text;
 
         with idDocAnt.Add do
         begin
-          idDocAntEle.Add.chCTe := edtAntCHCTE.Text; //'41190731776232000160570010000415871000157434';
+          idDocAntEle.Add.chCTe := edtAntCHCTE.Text;
         end;
       end;
     end;
-   //  Valores dos Impostos
-   // TpcnCSTIcms = (cst00, cst10, cst20, cst30, cst40, cst41, cst45, cst50, cst51, cst60, cst70, cst80, cst81, cst90);
-   // 80 e 81 apenas para CTe
 
    //Lazarus-Cte
 
@@ -2042,14 +2013,7 @@ begin
     5: begin                      //   60 - ICMS Cobrado Anteriormente por Substituição Tributária
          Imp.ICMS.SituTrib          := cst60;
          Imp.ICMS.ICMS60.CST        := cst60;
-         // TODO incluir calc. ST
-         {
-         Imp.ICMS.ICMS60.vBCSTRet   := StringToFloat(dbvalvBC.Field.Value);
-         Imp.ICMS.ICMS60.vICMSSTRet := StringToFloat(dbvalpICMS.Field.Value);     // invertido
-         Imp.ICMS.ICMS60.pICMSSTRet := StringToFloat(dbvalvICMS.Field.Value);     // invertido
-         Imp.ICMS.ICMS60.vCred      := StringToFloat(dbvalvCred.Field.Value);
-         }
-        end;
+         end;
                                  // 90 - ICMS outros
     6: begin
          Imp.ICMS.SituTrib      := cst90;
@@ -2073,12 +2037,75 @@ begin
     8: begin                    // 90 - SIMPLES NACIONAL
          Imp.ICMS.SituTrib := cstICMSSN ;
          Imp.ICMS.ICMSSN.indSN := 1;
+         Imp.vTotDFe := dmCte.cdsCteVPREST.AsFloat;
        end;
     end;
+   {
+    if (dmPdv.ReformaTributaria = 'SIM') then
+    begin
+      pIBS_CBS := dmPdv.sqEmpresaCST_IBS_CBS.AsString;
+      pCASTRIB := dmPdv.sqEmpresaCCLASSTRIB.AsString;
+
+      // Use AsFloat (ou StrToFloatDef com ponto/vírgula tratado) para evitar exceção de conversão
+      pIBS := dmPdv.sqEmpresaP_IBS.AsFloat;
+      pCBS := dmPdv.sqEmpresaP_CBS.AsFloat;
+      pReducao := dmPdv.sqEmpresaREDUCAO_IBS.AsFloat;
+
+      baseIBS_CBS := dmCte.cdsCteVPREST.AsFloat;
+
+      // CST
+      for LCST := Low(TCSTIBSCBS) to High(TCSTIBSCBS) do
+      begin
+        if Trim(pIBS_CBS) = TCSTIBSCBSArrayStrings[LCST] then
+        begin
+          Imp.IBSCBS.CST := LCST;
+          Break;
+        end;
+      end;
+
+      Imp.IBSCBS.cClassTrib := pCASTRIB;
+      Imp.IBSCBS.gIBSCBS.vBC := baseIBS_CBS;
+
+      // Se for Simples Nacional sem regime regular: preenche gTribSN e NÃO preenche regime normal
+      if (Emit.CRT = crtSimplesNacionalMEI) then
+      begin
+        // Ajuste conforme os nomes exatos dos campos na sua unit do ACBr:
+       Imp.IBSCBS.gTribSN.gIBSSN.pIBSSN := pIBS;
+       Imp.IBSCBS.gTribSN.gIBSSN.vIBSSN := RoundABNT(baseIBS_CBS * (pIBS / 100), 2);
+       Imp.IBSCBS.gTribSN.gCBSSN.pCBSSN := pCBS;
+       Imp.IBSCBS.gTribSN.gCBSSN.vCBSSN := RoundABNT(baseIBS_CBS * (pCBS / 100), 2);
+      end
+      else
+      begin
+        // Regime normal / Simples com opção pelo regime regular
+        Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := pIBS;
+        Imp.IBSCBS.gIBSCBS.gIBSUF.vIBSUF := RoundABNT(baseIBS_CBS * (pIBS / 100), 2);
+
+        if (pReducao > 0) then
+        begin
+          Imp.IBSCBS.gIBSCBS.gIBSUF.gRed.pRedAliq := pReducao;
+          Imp.IBSCBS.gIBSCBS.gIBSUF.gRed.pAliqEfet := RoundABNT(pIBS * (1 - (pReducao / 100)), 4);
+        end;
+
+        Imp.IBSCBS.gIBSCBS.gIBSMun.pIBSMun := 0;
+        Imp.IBSCBS.gIBSCBS.gIBSMun.vIBSMun := 0;
+
+        Imp.IBSCBS.gIBSCBS.vIBS := Imp.IBSCBS.gIBSCBS.gIBSUF.vIBSUF + Imp.IBSCBS.gIBSCBS.gIBSMun.vIBSMun;
+
+        Imp.IBSCBS.gIBSCBS.gCBS.pCBS := pCBS;
+        Imp.IBSCBS.gIBSCBS.gCBS.vCBS := RoundABNT(baseIBS_CBS * (pCBS / 100), 2);
+      end;
+
+      Imp.vTotDFe := dmCte.cdsCteVPREST.AsFloat;
+    end;
+    }
+
+
+    // Inicio Reforma Tributaria
 
     if(dmPdv.ReformaTributaria = 'SIM')then
     begin
-      // Inicio Reforma Tributaria
+
       pIBS_CBS := dmPdv.sqEmpresaCST_IBS_CBS.AsString;
       pCASTRIB := dmPdv.sqEmpresaCCLASSTRIB.AsString;
 
@@ -2099,23 +2126,11 @@ begin
         end;
       end;
 
-
-      //Imp.vTotDFe := 100;
-      //Imp.IBSCBS.CST := cst000; //edtCBS.Text;// dmPdv.sqEmpresaCST_IBS_CBS.AsString;// cst000;
-      Imp.IBSCBS.cClassTrib := pCASTRIB; // dmPdv.sqEmpresaCCLASSTRIB.AsString; //;'000001';
-      //Imp.IBSCBS.indDoacao := tieSim; //tieNenhum;
+      Imp.IBSCBS.cClassTrib := pCASTRIB;
 
       Imp.IBSCBS.gIBSCBS.vBC := dmCte.cdsCteVPREST.AsFloat;
 
-
-
-      //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSUF.pIBS := dmPdv.sqEmpresaP_IBS.AsFloat;
       Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := dmPdv.sqEmpresaP_IBS.AsFloat;
-
-
-      //Imp.IBSCBS.gIBSCBS.gIBSUF.gDif.pDif := 5;
-      //Imp.IBSCBS.gIBSCBS.gIBSUF.gDif.vDif := 50;
-      //Imp.IBSCBS.gIBSCBS.gIBSUF.gDevTrib.vDevTrib := 50;
 
       if(pReducao > 0)then
       begin
@@ -2124,14 +2139,16 @@ begin
       end;
 
       //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSUF.vIBS := ((baseIBS_CBS*pIBS)/100);
-      Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := ((baseIBS_CBS*pIBS)/100);
+      //Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := ((baseIBS_CBS*pIBS)/100);
+      //Imp.IBSCBS.gIBSCBS.gIBSUF.vIBSUF := RoundABNT(baseIBS_CBS * (pIBS / 100), 2);
+
+
+      Imp.IBSCBS.gIBSCBS.gIBSUF.pIBSUF := pIBS;
+      Imp.IBSCBS.gIBSCBS.gIBSUF.vIBSUF := RoundABNT(baseIBS_CBS * (pIBS / 100), 2);
+
 
       //08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSMun.pIBS := 0;
       Imp.IBSCBS.gIBSCBS.gIBSMun.pIBSMun := 0;
-
-      //Imp.IBSCBS.gIBSCBS.gIBSMun.gDif.pDif := 5;
-      //Imp.IBSCBS.gIBSCBS.gIBSMun.gDif.vDif := 50;
-      //Imp.IBSCBS.gIBSCBS.gIBSMun.gDevTrib.vDevTrib := 50;
 
       Imp.IBSCBS.gIBSCBS.gIBSMun.gRed.pRedAliq := dmPdv.sqEmpresaREDUCAO_IBS.AsFloat;
       Imp.IBSCBS.gIBSCBS.gIBSMun.gRed.pAliqEfet := 0;
@@ -2140,17 +2157,12 @@ begin
       // 08/12/2026 Imp.IBSCBS.gIBSCBS.gIBSMun.vIBS := 0;
       Imp.IBSCBS.gIBSCBS.gIBSMun.vIBSMun := 0;
 
-      //\\\\ vIBS = vIBS do IBSUF + vIBS do IBSMun
+      // vIBS = vIBS do IBSUF + vIBS do IBSMun
       Imp.IBSCBS.gIBSCBS.vIBS := ((baseIBS_CBS*pIBS)/100);
       Imp.IBSCBS.gIBSCBS.gCBS.pCBS := pCBS;
-      //Imp.IBSCBS.gIBSCBS.gCBS.gDif.pDif := 5;
-      //Imp.IBSCBS.gIBSCBS.gCBS.gDif.vDif := 50;
-      //Imp.IBSCBS.gIBSCBS.gCBS.gDevTrib.vDevTrib := 50;
 
       if(pReducao > 0 )then
       begin
-        //Imp.IBSCBS.gIBSCBS.gCBS.gRed.pRedAliq := 5;
-        //Imp.IBSCBS.gIBSCBS.gCBS.gRed.pAliqEfet := 5;
         Imp.IBSCBS.gIBSCBS.gCBS.gRed.pRedAliq := dmPdv.cdsItensNFREDUCAO_CBS.AsFloat;
         Imp.IBSCBS.gIBSCBS.gCBS.gRed.pAliqEfet := vpCBS ;
       end;
@@ -2159,19 +2171,9 @@ begin
 
       Imp.vTotDFe := dmCte.cdsCteVPREST.AsFloat;
 
-      {
-      Imp.IBSCBS.gIBSCBS.gTribRegular.CSTReg := cst000;
-      Imp.IBSCBS.gIBSCBS.gTribRegular.cClassTribReg := '000001';
-      Imp.IBSCBS.gIBSCBS.gTribRegular.pAliqEfetRegIBSUF := 5;
-      Imp.IBSCBS.gIBSCBS.gTribRegular.vTribRegIBSUF := 50;
-      Imp.IBSCBS.gIBSCBS.gTribRegular.pAliqEfetRegIBSMun := 5;
-      Imp.IBSCBS.gIBSCBS.gTribRegular.vTribRegIBSMun := 50;
-      Imp.IBSCBS.gIBSCBS.gTribRegular.pAliqEfetRegCBS := 5;
-      Imp.IBSCBS.gIBSCBS.gTribRegular.vTribRegCBS := 50;
-      }
-
       // Fim Reforma Tributaria
     end;
+
 
     //
     //  Informações da Carga
@@ -5006,8 +5008,20 @@ begin
     MemoResp.Lines.LoadFromFile(vChave_cte);
     //pcCte.ActivePageIndex := 1;
     //ShowMessage('Assinando');
+    {
+    ShowMessage(
+      'Qtd CTes: ' + IntToStr(ACBrCTe1.Conhecimentos.Count) + sLineBreak +
+      'cUF[0]: ' + IntToStr(ACBrCTe1.Conhecimentos.Items[0].CTe.Ide.cUF)
+    );
+
+   ACBrCTe1.WebServices.StatusServico.Executar;
+   ShowMessage(ACBrCTe1.WebServices.StatusServico.xMotivo);
+   }
     ACBrCTe1.Conhecimentos.Assinar;
     //ShowMessage('Validadndo');
+
+
+
     ACBrCTe1.Conhecimentos.Validar;
     StatusBar1.SimpleText := StatusBar1.SimpleText + ' - Situação : Valido';
     if (dmPdv.modoDesenvolvedor = 'N') then

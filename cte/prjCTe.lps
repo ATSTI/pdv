@@ -8,9 +8,9 @@
       <Unit0>
         <Filename Value="prjCTe.lpr"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="10"/>
-        <TopLine Value="10"/>
-        <CursorPos X="5" Y="32"/>
+        <EditorIndex Value="12"/>
+        <TopLine Value="11"/>
+        <CursorPos Y="32"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -21,19 +21,20 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uCtePrincipal"/>
-        <TopLine Value="7426"/>
-        <CursorPos X="24" Y="7436"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="2129"/>
+        <CursorPos X="9" Y="2143"/>
         <ComponentState Value="1"/>
         <UsageCount Value="200"/>
         <Bookmarks Count="8">
           <Item0 X="33" Y="1146" ID="4"/>
-          <Item1 X="3" Y="5287" ID="6"/>
-          <Item2 Y="6223" ID="5"/>
-          <Item3 Y="2188" ID="9"/>
-          <Item4 X="16" Y="3062" ID="8"/>
-          <Item5 Y="2336" Left="1" Top="2329" ID="2"/>
-          <Item6 X="2" Y="2196" Left="1" Top="2177" ID="3"/>
-          <Item7 X="41" Y="1722" Left="1" Top="1715" ID="1"/>
+          <Item1 X="3" Y="5301" ID="6"/>
+          <Item2 Y="6237" ID="5"/>
+          <Item3 Y="2190" ID="9"/>
+          <Item4 X="16" Y="3064" ID="8"/>
+          <Item5 Y="2338" Left="1" Top="2331" ID="2"/>
+          <Item6 X="2" Y="2198" Left="1" Top="2179" ID="3"/>
+          <Item7 X="10" Y="2040" Left="1" Top="2034" ID="1"/>
         </Bookmarks>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -44,10 +45,8 @@
         <ComponentName Value="dmPdv"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="DataModule"/>
-        <IsVisibleTab Value="True"/>
-        <EditorIndex Value="12"/>
+        <EditorIndex Value="14"/>
         <CursorPos Y="6"/>
-        <ComponentState Value="1"/>
         <UsageCount Value="200"/>
         <Bookmarks Count="1">
           <Item0 X="6" Y="1459" ID="7"/>
@@ -62,10 +61,9 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="DataModule"/>
         <UnitName Value="uDmCte"/>
-        <EditorIndex Value="11"/>
+        <EditorIndex Value="13"/>
         <TopLine Value="214"/>
         <CursorPos X="17" Y="214"/>
-        <ComponentState Value="1"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -77,7 +75,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uNFe"/>
-        <EditorIndex Value="8"/>
+        <EditorIndex Value="10"/>
         <TopLine Value="45"/>
         <CursorPos X="54" Y="53"/>
         <UsageCount Value="203"/>
@@ -100,7 +98,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uCompValor"/>
-        <EditorIndex Value="7"/>
+        <EditorIndex Value="9"/>
         <TopLine Value="75"/>
         <CursorPos Y="82"/>
         <UsageCount Value="201"/>
@@ -114,7 +112,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uQuantCarga"/>
-        <EditorIndex Value="9"/>
+        <EditorIndex Value="11"/>
         <TopLine Value="48"/>
         <CursorPos Y="59"/>
         <UsageCount Value="200"/>
@@ -128,7 +126,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uClienteBusca"/>
-        <EditorIndex Value="5"/>
+        <EditorIndex Value="7"/>
         <TopLine Value="144"/>
         <CursorPos X="31" Y="166"/>
         <UsageCount Value="201"/>
@@ -208,10 +206,11 @@
         <ComponentName Value="frelcte"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="4"/>
         <TopLine Value="39"/>
         <CursorPos X="5" Y="45"/>
-        <UsageCount Value="44"/>
+        <ComponentState Value="1"/>
+        <UsageCount Value="61"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit15>
@@ -220,70 +219,70 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="1422"/>
         <CursorPos X="40" Y="1445"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="7"/>
       </Unit16>
       <Unit17>
         <Filename Value="C:\lazarus20\lcl\include\customform.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="642"/>
         <CursorPos Y="657"/>
-        <UsageCount Value="2"/>
+        <UsageCount Value="1"/>
       </Unit17>
       <Unit18>
         <Filename Value="C:\lazarus12\lcl\include\application.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="2218"/>
         <CursorPos Y="2239"/>
-        <UsageCount Value="6"/>
+        <UsageCount Value="5"/>
       </Unit18>
       <Unit19>
         <Filename Value="C:\lazarus12\lcl\include\customform.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="1893"/>
         <CursorPos Y="1899"/>
-        <UsageCount Value="6"/>
+        <UsageCount Value="5"/>
       </Unit19>
       <Unit20>
         <Filename Value="C:\lazarus12\lcl\forms.pp"/>
         <UnitName Value="Forms"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="59" Y="21"/>
-        <UsageCount Value="6"/>
+        <UsageCount Value="5"/>
       </Unit20>
       <Unit21>
         <Filename Value="C:\lazarus12\lcl\include\bitbtn.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="60"/>
         <CursorPos X="78" Y="71"/>
-        <UsageCount Value="6"/>
+        <UsageCount Value="5"/>
       </Unit21>
       <Unit22>
         <Filename Value="C:\lazarus12\lcl\include\buttons.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="158"/>
         <CursorPos Y="170"/>
-        <UsageCount Value="6"/>
+        <UsageCount Value="5"/>
       </Unit22>
       <Unit23>
         <Filename Value="C:\lazarus12\lcl\include\buttoncontrol.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="48"/>
         <CursorPos Y="56"/>
-        <UsageCount Value="6"/>
+        <UsageCount Value="5"/>
       </Unit23>
       <Unit24>
         <Filename Value="C:\lazarus12\lcl\include\control.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="2953"/>
         <CursorPos Y="2961"/>
-        <UsageCount Value="6"/>
+        <UsageCount Value="5"/>
       </Unit24>
       <Unit25>
         <Filename Value="..\..\trunk2\Fontes\ACBrDFe\ACBrCTe\PCNCTe\pcteCTe.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="465"/>
         <CursorPos X="74" Y="473"/>
-        <UsageCount Value="3"/>
+        <UsageCount Value="2"/>
       </Unit25>
       <Unit26>
         <Filename Value="C:\lazarus\lcl\forms.pp"/>
@@ -291,7 +290,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="659"/>
         <CursorPos X="14" Y="667"/>
-        <UsageCount Value="3"/>
+        <UsageCount Value="2"/>
       </Unit26>
       <Unit27>
         <Filename Value="C:\lazarus\components\datetimectrls\datetimepicker.pas"/>
@@ -299,229 +298,235 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="422"/>
         <CursorPos X="14" Y="430"/>
-        <UsageCount Value="7"/>
+        <UsageCount Value="6"/>
       </Unit27>
       <Unit28>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\rtl\objpas\sysutils\datih.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="121"/>
         <CursorPos X="10" Y="130"/>
-        <UsageCount Value="33"/>
+        <UsageCount Value="32"/>
       </Unit28>
       <Unit29>
-        <Filename Value="C:\lazarus\fpc\3.2.2\source\packages\fcl-db\src\base\db.pas"/>
-        <UnitName Value="DB"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="39"/>
-        <CursorPos X="42" Y="49"/>
-        <UsageCount Value="1"/>
-      </Unit29>
-      <Unit30>
         <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\PCNCTe\pcteCTe.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="584"/>
         <CursorPos X="59" Y="600"/>
-        <UsageCount Value="21"/>
-      </Unit30>
-      <Unit31>
+        <UsageCount Value="20"/>
+      </Unit29>
+      <Unit30>
         <Filename Value="C:\lazarus\components\acbr\Fontes\PCNComum\pcnConversao.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="499"/>
         <CursorPos X="16" Y="505"/>
-        <UsageCount Value="11"/>
-      </Unit31>
-      <Unit32>
+        <UsageCount Value="10"/>
+      </Unit30>
+      <Unit31>
         <Filename Value="C:\Users\55199\AppData\Local\lazarus\onlinepackagemanager\packages\zeosdbo\src\component\ZDataset.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="37"/>
-        <UsageCount Value="3"/>
+        <UsageCount Value="2"/>
         <DefaultSyntaxHighlighter Value="Delphi"/>
-      </Unit32>
-      <Unit33>
+      </Unit31>
+      <Unit32>
         <Filename Value="C:\lazarus\lcl\dialogs.pp"/>
         <UnitName Value="Dialogs"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="755"/>
         <CursorPos X="10" Y="763"/>
-        <UsageCount Value="29"/>
-      </Unit33>
-      <Unit34>
+        <UsageCount Value="28"/>
+      </Unit32>
+      <Unit33>
         <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTe.pas"/>
-        <EditorIndex Value="6"/>
+        <EditorIndex Value="8"/>
         <TopLine Value="149"/>
         <CursorPos Y="155"/>
-        <UsageCount Value="48"/>
+        <UsageCount Value="56"/>
         <Loaded Value="True"/>
-      </Unit34>
-      <Unit35>
+      </Unit33>
+      <Unit34>
         <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTeConfiguracoes.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="164"/>
         <CursorPos X="12" Y="181"/>
-        <UsageCount Value="22"/>
+        <UsageCount Value="21"/>
+      </Unit34>
+      <Unit35>
+        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\PCNCTe\pcteConversaoCTe.pas"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="490"/>
+        <CursorPos X="3" Y="501"/>
+        <UsageCount Value="35"/>
+        <Loaded Value="True"/>
       </Unit35>
       <Unit36>
-        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\PCNCTe\pcteConversaoCTe.pas"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="22"/>
-        <UsageCount Value="34"/>
-      </Unit36>
-      <Unit37>
         <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTeConhecimentos.pas"/>
-        <EditorIndex Value="4"/>
+        <EditorIndex Value="6"/>
         <TopLine Value="256"/>
         <CursorPos Y="264"/>
-        <UsageCount Value="41"/>
+        <UsageCount Value="49"/>
         <Loaded Value="True"/>
-      </Unit37>
-      <Unit38>
+      </Unit36>
+      <Unit37>
         <Filename Value="ucteprincipal.lfm"/>
         <HasResources Value="True"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="7"/>
         <DefaultSyntaxHighlighter Value="LFM"/>
+      </Unit37>
+      <Unit38>
+        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\Base\ACBrCTe.Classes.pas"/>
+        <EditorIndex Value="5"/>
+        <TopLine Value="863"/>
+        <CursorPos X="14" Y="875"/>
+        <UsageCount Value="35"/>
+        <Loaded Value="True"/>
       </Unit38>
       <Unit39>
-        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\Base\ACBrCTe.Classes.pas"/>
-        <EditorIndex Value="3"/>
-        <TopLine Value="2553"/>
-        <CursorPos X="14" Y="2562"/>
-        <UsageCount Value="27"/>
-        <Loaded Value="True"/>
-      </Unit39>
-      <Unit40>
         <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrDFe.Conversao.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="554"/>
         <CursorPos X="5" Y="564"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="7"/>
+      </Unit39>
+      <Unit40>
+        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrDFe.RTC.Classes.pas"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="2146"/>
+        <CursorPos X="43" Y="2162"/>
+        <UsageCount Value="19"/>
+        <Loaded Value="True"/>
       </Unit40>
       <Unit41>
-        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrDFe.RTC.Classes.pas"/>
-        <EditorIndex Value="1"/>
-        <TopLine Value="388"/>
-        <CursorPos X="14" Y="398"/>
-        <UsageCount Value="11"/>
+        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\Base\ACBrCTe.Conversao.pas"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="298"/>
+        <CursorPos X="49" Y="309"/>
+        <UsageCount Value="12"/>
         <Loaded Value="True"/>
       </Unit41>
     </Units>
-    <JumpHistory Count="29" HistoryIndex="28">
+    <JumpHistory Count="30" HistoryIndex="29">
       <Position1>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2358" TopLine="2346"/>
+        <Caret Line="1721" TopLine="1711"/>
       </Position1>
       <Position2>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="6664" TopLine="6651"/>
+        <Caret Line="1722" TopLine="1711"/>
       </Position2>
       <Position3>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="6660" Column="58" TopLine="6651"/>
+        <Caret Line="1724" TopLine="1711"/>
       </Position3>
       <Position4>
-        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTeConhecimentos.pas"/>
-        <Caret Line="172" Column="23" TopLine="160"/>
+        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\PCNCTe\pcteConversaoCTe.pas"/>
+        <Caret Line="501" Column="3" TopLine="490"/>
       </Position4>
       <Position5>
-        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTeConhecimentos.pas"/>
-        <Caret Line="173" Column="23" TopLine="160"/>
+        <Filename Value="ucteprincipal.pas"/>
+        <Caret Line="1715" TopLine="1711"/>
       </Position5>
       <Position6>
-        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTeConhecimentos.pas"/>
-        <Caret Line="174" Column="23" TopLine="160"/>
+        <Filename Value="ucteprincipal.pas"/>
+        <Caret Line="1717" TopLine="1711"/>
       </Position6>
       <Position7>
-        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTeConhecimentos.pas"/>
-        <Caret Line="264" TopLine="256"/>
+        <Filename Value="ucteprincipal.pas"/>
+        <Caret Line="1719" TopLine="1711"/>
       </Position7>
       <Position8>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2110" Column="35" TopLine="2100"/>
+        <Caret Line="1721" Column="39" TopLine="1711"/>
       </Position8>
       <Position9>
-        <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrDFe.RTC.Classes.pas"/>
-        <Caret Line="398" Column="14" TopLine="388"/>
+        <Filename Value="ucteprincipal.pas"/>
+        <Caret Line="1715" TopLine="1711"/>
       </Position9>
       <Position10>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="1427" Column="10" TopLine="1422"/>
+        <Caret Line="1717" TopLine="1711"/>
       </Position10>
       <Position11>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2082" Column="15" TopLine="2064"/>
+        <Caret Line="1719" TopLine="1711"/>
       </Position11>
       <Position12>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2096" Column="25" TopLine="2078"/>
+        <Caret Line="1721" TopLine="1711"/>
       </Position12>
       <Position13>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="1427" Column="10" TopLine="1415"/>
+        <Caret Line="1722" TopLine="1711"/>
       </Position13>
       <Position14>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2110" Column="37" TopLine="2099"/>
+        <Caret Line="1724" TopLine="1711"/>
       </Position14>
       <Position15>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="91" Column="120" TopLine="91"/>
+        <Caret Line="2070" TopLine="2059"/>
       </Position15>
       <Position16>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="1427" Column="6" TopLine="1408"/>
+        <Caret Line="2073" TopLine="2059"/>
       </Position16>
       <Position17>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="1429" Column="6" TopLine="1410"/>
+        <Caret Line="2074" TopLine="2059"/>
       </Position17>
       <Position18>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="1434" Column="7" TopLine="1415"/>
+        <Caret Line="2075" TopLine="2059"/>
       </Position18>
       <Position19>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2082" Column="11" TopLine="2064"/>
+        <Caret Line="2144" Column="58" TopLine="2140"/>
       </Position19>
       <Position20>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2085" Column="11" TopLine="2067"/>
+        <Caret Line="1718" Column="56" TopLine="1704"/>
       </Position20>
       <Position21>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="1429" Column="2" TopLine="1417"/>
+        <Caret Line="2044" Column="22" TopLine="2133"/>
       </Position21>
       <Position22>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2115" Column="62" TopLine="2099"/>
+        <Caret Line="2081" Column="41" TopLine="2070"/>
       </Position22>
       <Position23>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2110" Column="34" TopLine="2099"/>
+        <Caret Line="2133" Column="39" TopLine="2124"/>
       </Position23>
       <Position24>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2113" Column="7" TopLine="2099"/>
+        <Caret Line="2142" Column="39" TopLine="2130"/>
       </Position24>
       <Position25>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2127" Column="39" TopLine="2115"/>
+        <Caret Line="2081" Column="41" TopLine="2064"/>
       </Position25>
       <Position26>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="1429" Column="2" TopLine="1417"/>
+        <Caret Line="2082" Column="41" TopLine="2064"/>
       </Position26>
       <Position27>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2141" Column="47" TopLine="2123"/>
+        <Caret Line="2093" Column="68" TopLine="2131"/>
       </Position27>
       <Position28>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="7437" Column="49" TopLine="7425"/>
+        <Caret Line="2083" Column="44" TopLine="2070"/>
       </Position28>
       <Position29>
         <Filename Value="ucteprincipal.pas"/>
-        <Caret Line="2141" Column="47" TopLine="1998"/>
+        <Caret Line="2133" Column="39" TopLine="2115"/>
       </Position29>
+      <Position30>
+        <Filename Value="ucteprincipal.pas"/>
+        <Caret Line="2143" Column="83" TopLine="2139"/>
+      </Position30>
     </JumpHistory>
     <RunParams>
       <FormatVersion Value="2"/>
@@ -535,7 +540,7 @@
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="5858"/>
+        <Line Value="5872"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
@@ -549,35 +554,35 @@
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="4251"/>
+        <Line Value="4253"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="3598"/>
+        <Line Value="3600"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="6101"/>
+        <Line Value="6115"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="3844"/>
+        <Line Value="3846"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="4034"/>
+        <Line Value="4036"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
@@ -591,7 +596,7 @@
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="7580"/>
+        <Line Value="7594"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
@@ -612,21 +617,7 @@
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="5000"/>
-      </Item>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="ucteprincipal.pas"/>
-        <Line Value="1722"/>
-      </Item>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="ucteprincipal.pas"/>
-        <Line Value="2196"/>
+        <Line Value="5002"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
@@ -640,7 +631,7 @@
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
         <Source Value="ucteprincipal.pas"/>
-        <Line Value="5009"/>
+        <Line Value="5020"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
@@ -667,15 +658,22 @@
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
-        <Source Value="ucteprincipal.pas"/>
-        <Line Value="6673"/>
+        <Source Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTeConhecimentos.pas"/>
+        <Line Value="264"/>
       </Item>
       <Item>
         <Kind Value="bpkSource"/>
         <WatchScope Value="wpsLocal"/>
         <WatchKind Value="wpkWrite"/>
-        <Source Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrCTe\ACBrCTeConhecimentos.pas"/>
-        <Line Value="264"/>
+        <Source Value="ucteprincipal.pas"/>
+        <Line Value="2070"/>
+      </Item>
+      <Item>
+        <Kind Value="bpkSource"/>
+        <WatchScope Value="wpsLocal"/>
+        <WatchKind Value="wpkWrite"/>
+        <Source Value="ucteprincipal.pas"/>
+        <Line Value="1715"/>
       </Item>
     </BreakPoints>
   </Debugging>
