@@ -435,13 +435,11 @@ begin
       quantidadeVenda := 1;
       if (dmPdv.tipo_CodBarra = 'PESO') then
       begin
-
         precoVenda := dmPdv.sqBusca.FieldByName('VALOR_PRAZO').AsFloat;
         quantidadeVenda := StrToFloat(cod_bs)/1000;
-        if quantidadeVenda = 0 then
-           quantidadeVenda := 1;
+        if (quantidadeVenda = 0) then
+          quantidadeVenda := 1;
         //quantidadeVendaFormatada := FloatToStrF(quantidadeVenda, ffFixed, 0, 2);
-
       end
       else
         precoVenda := StrToFloat(cod_bs);
