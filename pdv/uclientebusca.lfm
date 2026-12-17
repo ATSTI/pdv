@@ -3,15 +3,14 @@ inherited fClienteBusca: TfClienteBusca
   Top = 117
   Width = 939
   Caption = 'Busca Clientes'
-  ClientHeight = 0
-  ClientWidth = 0
+  ClientWidth = 939
   OnClose = FormClose
   OnShow = FormShow
   inherited Panel1: TPanel
     Width = 939
     ClientWidth = 939
     inherited Edit1: TEdit
-      Left = 80
+      Left = 74
       Top = 26
       Width = 112
       OnKeyPress = Edit1KeyPress
@@ -122,23 +121,31 @@ inherited fClienteBusca: TfClienteBusca
     end
     inherited btnGravar: TBitBtn
       Left = 4
+      Top = 280
       TabOrder = 0
+      Visible = False
       OnClick = btnGravarClick
     end
     inherited btnExcluir: TBitBtn
       Left = 4
-      Top = 160
+      Hint = 'Inativar Cliente '
+      Top = 64
+      ParentShowHint = False
+      ShowHint = True
       OnClick = btnExcluirClick
     end
     inherited btnSair1: TBitBtn
       Left = 4
-      Top = 208
+      Hint = '          Fecha a Busca '#13#10'E Carrega o Cliente Selecionado'
+      Top = 160
+      ParentShowHint = False
+      ShowHint = True
     end
     object BitBtn2: TBitBtn[4]
-      Left = 4
+      Left = 3
       Height = 48
       Hint = 'Buscar por novas atualizações do Produto'
-      Top = 112
+      Top = 339
       Width = 52
       Glyph.Data = {
         36240000424D3624000000000000360000002800000030000000300000000100
@@ -435,6 +442,7 @@ inherited fClienteBusca: TfClienteBusca
       ParentShowHint = False
       ShowHint = True
       TabOrder = 4
+      Visible = False
       OnClick = BitBtn2Click
     end
   end

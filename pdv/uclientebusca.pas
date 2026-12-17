@@ -66,7 +66,7 @@ var update_cli:string;
 begin
   //inherited;
   if MessageDlg('Confirma:', 'Confirma INATIVAR o Cliente: ' +
-    cNomeCliente , mtConfirmation,
+    IntToStr(cCodCliente) +'-' + cNomeCliente , mtConfirmation,
     [mbYes, mbNo, mbIgnore],0) = mrYes then
   begin
     update_cli := 'UPDATE CLIENTES SET STATUS = 0 WHERE CODCLIENTE = ' +
@@ -82,6 +82,7 @@ begin
     dmPdv.integra_cliente;
   Procurar();
 end;
+
 
 procedure TfClienteBusca.btnGravarClick(Sender: TObject);
   var update_cli:string;
