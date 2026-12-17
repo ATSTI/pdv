@@ -281,7 +281,7 @@ var
 
 implementation
 
-uses updv_rec,udmpdv, uMovimentoProc, uProdutoProc, uIntegracaoOdoo,uAbrirCaixa2,uabrircaixa,usangria,umsgpromo,uProdutoProcAdm;
+uses updv_rec,udmpdv, uMovimentoProc, uProdutoProc, uIntegracaoOdoo,uAbrirCaixa2,uabrircaixa,usangria,umsgpromo;
 
 {$R *.lfm}
 

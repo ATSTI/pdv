@@ -8,7 +8,10 @@
       <Unit0>
         <Filename Value="prjPDV.lpr"/>
         <IsPartOfProject Value="True"/>
+        <EditorIndex Value="4"/>
+        <CursorPos X="59" Y="22"/>
         <UsageCount Value="44"/>
+        <Loaded Value="True"/>
       </Unit0>
       <Unit1>
         <Filename Value="updv.pas"/>
@@ -17,9 +20,9 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uPdv"/>
-        <EditorIndex Value="4"/>
-        <TopLine Value="2582"/>
-        <CursorPos Y="2595"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="266"/>
+        <CursorPos X="112" Y="284"/>
         <UsageCount Value="44"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -30,7 +33,7 @@
         <ComponentName Value="fPDV_Rec"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="3"/>
+        <EditorIndex Value="2"/>
         <TopLine Value="2323"/>
         <CursorPos Y="2335"/>
         <UsageCount Value="44"/>
@@ -63,8 +66,8 @@
         <ComponentName Value="dmPdv"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="DataModule"/>
-        <TopLine Value="1300"/>
-        <CursorPos X="20" Y="1318"/>
+        <TopLine Value="1908"/>
+        <CursorPos X="33" Y="1879"/>
         <UsageCount Value="44"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -77,11 +80,12 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uProdutoProc"/>
         <IsVisibleTab Value="True"/>
-        <EditorIndex Value="1"/>
-        <TopLine Value="418"/>
-        <CursorPos X="25" Y="426"/>
+        <EditorIndex Value="6"/>
+        <TopLine Value="421"/>
+        <CursorPos X="43" Y="445"/>
         <UsageCount Value="44"/>
         <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
       </Unit6>
       <Unit7>
         <Filename Value="..\geral\umovimentoproc.pas"/>
@@ -90,7 +94,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uMovimentoProc"/>
-        <EditorIndex Value="12"/>
+        <EditorIndex Value="14"/>
         <TopLine Value="109"/>
         <CursorPos X="87" Y="128"/>
         <UsageCount Value="44"/>
@@ -144,7 +148,7 @@
         <UnitName Value="uClienteBusca"/>
         <EditorIndex Value="5"/>
         <TopLine Value="79"/>
-        <CursorPos X="3" Y="81"/>
+        <CursorPos X="27" Y="98"/>
         <UsageCount Value="44"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -183,7 +187,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uNfce"/>
-        <EditorIndex Value="6"/>
+        <EditorIndex Value="7"/>
         <TopLine Value="2413"/>
         <CursorPos Y="2400"/>
         <UsageCount Value="44"/>
@@ -205,7 +209,7 @@
         <ComponentName Value="fAbrirCaixa"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="11"/>
+        <EditorIndex Value="13"/>
         <UsageCount Value="44"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -230,10 +234,11 @@
       <Unit22>
         <Filename Value="..\geral\uCompraCls.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="-1"/>
+        <EditorIndex Value="11"/>
         <TopLine Value="5"/>
         <CursorPos X="5" Y="7"/>
         <UsageCount Value="44"/>
+        <Loaded Value="True"/>
       </Unit22>
       <Unit23>
         <Filename Value="..\geral\uutil.pas"/>
@@ -248,7 +253,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uAbrirCaixa2"/>
-        <EditorIndex Value="10"/>
+        <EditorIndex Value="12"/>
         <UsageCount Value="44"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -287,7 +292,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uReceber"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="1"/>
         <TopLine Value="491"/>
         <CursorPos Y="502"/>
         <UsageCount Value="44"/>
@@ -336,10 +341,12 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uIntegraSimples"/>
-        <EditorIndex Value="-1"/>
+        <EditorIndex Value="10"/>
         <TopLine Value="1124"/>
         <CursorPos Y="1134"/>
         <UsageCount Value="44"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
       </Unit34>
       <Unit35>
         <Filename Value="umsg.pas"/>
@@ -384,132 +391,131 @@
       </Unit39>
       <Unit40>
         <Filename Value="C:\lazarus\components\acbr\Fontes\ACBrDFe\ACBrNFe\Base\ACBrNFe.Classes.pas"/>
-        <EditorIndex Value="7"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="2367"/>
-        <CursorPos Y="2376"/>
+        <CursorPos X="14" Y="2376"/>
         <UsageCount Value="11"/>
-        <Loaded Value="True"/>
       </Unit40>
     </Units>
     <JumpHistory Count="30" HistoryIndex="29">
       <Position1>
-        <Filename Value="uclientebusca.pas"/>
-        <Caret Line="56" Column="5" TopLine="54"/>
+        <Filename Value="unfce.pas"/>
+        <Caret Line="2419" Column="69" TopLine="2405"/>
       </Position1>
       <Position2>
-        <Filename Value="uclientebusca.pas"/>
-        <Caret Line="81" Column="3" TopLine="79"/>
+        <Filename Value="updv.pas"/>
+        <Caret Line="1352" TopLine="1344"/>
       </Position2>
       <Position3>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1137" Column="30" TopLine="1128"/>
+        <Filename Value="uclientebusca.pas"/>
       </Position3>
       <Position4>
-        <Filename Value="uclientebusca.pas"/>
-        <Caret Line="81" Column="3" TopLine="79"/>
+        <Filename Value="updv.pas"/>
+        <Caret Line="565" Column="13" TopLine="556"/>
       </Position4>
       <Position5>
         <Filename Value="uclientebusca.pas"/>
-        <Caret Line="90" Column="5" TopLine="79"/>
+        <Caret Line="153" Column="122" TopLine="143"/>
       </Position5>
       <Position6>
-        <Filename Value="updv.pas"/>
-        <Caret Line="747" Column="41" TopLine="744"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="139" Column="3" TopLine="135"/>
       </Position6>
       <Position7>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1879" Column="33" TopLine="1908"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="90" Column="5" TopLine="88"/>
       </Position7>
       <Position8>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1075" Column="18" TopLine="1065"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="96" Column="5" TopLine="88"/>
       </Position8>
       <Position9>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1174" Column="16" TopLine="1156"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="95" Column="5" TopLine="87"/>
       </Position9>
       <Position10>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1233" Column="20" TopLine="1215"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="87" TopLine="81"/>
       </Position10>
       <Position11>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1318" Column="20" TopLine="1300"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="23" TopLine="12"/>
       </Position11>
       <Position12>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1075" Column="18" TopLine="1065"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="67" Column="3" TopLine="64"/>
       </Position12>
       <Position13>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1174" Column="16" TopLine="1156"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="90" Column="5" TopLine="87"/>
       </Position13>
       <Position14>
-        <Filename Value="..\geral\udmpdv.pas"/>
-        <Caret Line="1233" Column="20" TopLine="1215"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="67" Column="3" TopLine="64"/>
       </Position14>
       <Position15>
-        <Filename Value="uprodutoproc.pas"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="81" Column="3" TopLine="64"/>
       </Position15>
       <Position16>
-        <Filename Value="uprodutoproc.pas"/>
-        <Caret Line="428" TopLine="425"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="69" Column="26" TopLine="58"/>
       </Position16>
       <Position17>
-        <Filename Value="updv.pas"/>
-        <Caret Line="2595" TopLine="2582"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="90" Column="5" TopLine="87"/>
       </Position17>
       <Position18>
-        <Filename Value="updv.pas"/>
-        <Caret Line="2600" TopLine="2595"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="67" Column="3" TopLine="64"/>
       </Position18>
       <Position19>
-        <Filename Value="updv.pas"/>
-        <Caret Line="2602" TopLine="2588"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="81" Column="3" TopLine="64"/>
       </Position19>
       <Position20>
-        <Filename Value="updv.pas"/>
-        <Caret Line="2603" TopLine="2588"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="90" Column="5" TopLine="87"/>
       </Position20>
       <Position21>
-        <Filename Value="updv.pas"/>
-        <Caret Line="2630" TopLine="2618"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="81" Column="3" TopLine="79"/>
       </Position21>
       <Position22>
-        <Filename Value="updv.pas"/>
-        <Caret Line="2636" TopLine="2618"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="56" Column="5" TopLine="54"/>
       </Position22>
       <Position23>
-        <Filename Value="uprodutoproc.pas"/>
-        <Caret Line="428" TopLine="423"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="81" Column="3" TopLine="79"/>
       </Position23>
       <Position24>
-        <Filename Value="uprodutoproc.pas"/>
-        <Caret Line="430" TopLine="423"/>
+        <Filename Value="..\geral\udmpdv.pas"/>
+        <Caret Line="1137" Column="30" TopLine="1128"/>
       </Position24>
       <Position25>
-        <Filename Value="uprodutoproc.pas"/>
-        <Caret Line="435" TopLine="423"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="81" Column="3" TopLine="79"/>
       </Position25>
       <Position26>
-        <Filename Value="uprodutoproc.pas"/>
-        <Caret Line="436" TopLine="426"/>
+        <Filename Value="uclientebusca.pas"/>
+        <Caret Line="90" Column="5" TopLine="79"/>
       </Position26>
       <Position27>
         <Filename Value="uprodutoproc.pas"/>
-        <Caret Line="439" TopLine="429"/>
+        <Caret Line="23" Column="53"/>
       </Position27>
       <Position28>
         <Filename Value="uprodutoproc.pas"/>
-        <Caret Line="440" TopLine="429"/>
+        <Caret Line="442" Column="34" TopLine="420"/>
       </Position28>
       <Position29>
-        <Filename Value="uprodutoproc.pas"/>
-        <Caret Line="447" Column="42" TopLine="442"/>
+        <Filename Value="updv.pas"/>
+        <Caret Line="287" Column="25" TopLine="268"/>
       </Position29>
       <Position30>
         <Filename Value="updv.pas"/>
-        <Caret Line="2595" TopLine="2582"/>
+        <Caret Line="284" Column="112" TopLine="266"/>
       </Position30>
     </JumpHistory>
     <RunParams>
@@ -539,13 +545,6 @@
         <WatchKind Value="wpkWrite"/>
         <Source Value="updv.pas"/>
         <Line Value="1306"/>
-      </Item>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="uprodutoproc.pas"/>
-        <Line Value="428"/>
       </Item>
     </BreakPoints>
   </Debugging>

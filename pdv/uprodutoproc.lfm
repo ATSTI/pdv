@@ -6,7 +6,7 @@ object fProdutoProc: TfProdutoProc
   Caption = 'Procura Produto'
   ClientHeight = 512
   ClientWidth = 878
-  LCLVersion = '4.0.0.4'
+  LCLVersion = '4.6.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
