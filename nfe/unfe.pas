@@ -6100,12 +6100,16 @@ begin
         begin
           Total.ICMSTot.vII := dmPdv.qcdsNFII.AsFloat;
         end;
-        if ((cstSuframa <> '00') and ( pSuframa <> '')) then
+        if not ((ACBrNFe1.NotasFiscais.Items[0].NFe.Emit.CRT = crtSimplesNacional) and (dmPdv.cdsItensNFCSOSN.AsString <> '900')) then
         begin
-          // comentei o if abaixo por causa da DNZ
-          //if (cst_utilizado <> '101') then  // foi descomentado dia 15/09/2025 Velopark
-            Total.ICMSTot.vICMSDeson := dmPdv.qcdsNFVALOR_ICMS.AsVariant;
-            Total.ICMSTot.vDesc := 0;
+          if ((cstSuframa <> '00') and ( pSuframa <> '')) then
+          begin
+            // comentei o if abaixo por causa da DNZ
+            //if (cst_utilizado <> '101') then  // foi descomentado dia 15/09/2025 Velopark
+              Total.ICMSTot.vICMSDeson := dmPdv.qcdsNFVALOR_ICMS.AsVariant;
+              Total.ICMSTot.vDesc := 0;
+          end;
+        end;
         end;
       end;
       break; // saio do while se a já peguei a nota selecionada
