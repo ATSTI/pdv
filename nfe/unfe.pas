@@ -6110,7 +6110,6 @@ begin
               Total.ICMSTot.vDesc := 0;
           end;
         end;
-        end;
       end;
       break; // saio do while se a já peguei a nota selecionada
     end; // fim do if (se nota selecionada)
