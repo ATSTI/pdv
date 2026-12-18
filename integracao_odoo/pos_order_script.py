@@ -558,16 +558,19 @@ class IntegracaoOdoo:
             razao = nome  
             sqlc = 'select codcliente, datacadastro from clientes where codcliente = %s' %(partner_id['codcliente'])
             cli = db.query(sqlc)
+            cnpj = partner_id['cnpj'] or ''
             if len(cli):
                 alterado += 1
                 data_cad = '2023/01/01 01:00:00'
+                regiao = partner_id['regiao']
                 if len(cli):
                     data_cad = datetime.strftime(cli[0][1],'%Y-%m-%d')
                 if data_cad == hj:
                     continue
                 altera =  "UPDATE CLIENTES SET STATUS = 0 \
                     ,NOMECLIENTE = \'%s\', DATACADASTRO = \'%s\'  \
-                    WHERE CODCLIENTE = %s" %(nome, hj, str(partner_id['codcliente']))
+                    ,CNPJ = \'%s\', REGIAO = \'%s\' \
+                    WHERE CODCLIENTE = %s" %(nome, hj, cnpj, regiao, str(partner_id['codcliente']))
                 retorno = db.insert(altera )
                 if retorno:
                     msg_erro += 'ERRO : %s ' %(retorno)
@@ -588,7 +591,7 @@ class IntegracaoOdoo:
                             %s, %s, %s,\
                             %s, %s, %s, %s, \'%s\')'\
                             %(str(partner_id['codcliente']), nome, razao, \
-                            tipo, partner_id['cnpj'], ie,\
+                            tipo, cnpj, ie,\
                             '1', regiao, '0.0',\
                             'current_date', vendedor, '1', '1', fiscal)
                 retorno = db.insert(insere)
@@ -664,14 +667,15 @@ class IntegracaoOdoo:
                 retorno = db.insert(inserir)
                 if retorno:
                     msg_erro += 'ERRO : %s ' %(retorno)
-            else:
-                regiao = partner_id['regiao']
-                altera =  'UPDATE CLIENTES SET REGIAO = %s \
-                    ,NOMECLIENTE = \'%s\', STATUS = 1 \
-                    WHERE CODCLIENTE = %s' %(regiao, nome, str(partner_id['codcliente']))
-                retorno = db.insert(altera )
-                if retorno:
-                    msg_erro += 'ERRO : %s ' %(retorno)
+            # ja faz antes não preciso disto
+            # else:
+            #     regiao = partner_id['regiao']
+            #     altera =  'UPDATE CLIENTES SET REGIAO = %s \
+            #         ,NOMECLIENTE = \'%s\', STATUS = 1 \
+            #         WHERE CODCLIENTE = %s' %(regiao, nome, str(partner_id['codcliente']))
+            #     retorno = db.insert(altera )
+            #     if retorno:
+            #         msg_erro += 'ERRO : %s ' %(retorno)
         msg = ""
         if incluido:
             msg += " -Incluido: " + str(incluido)
