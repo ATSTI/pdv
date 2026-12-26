@@ -688,7 +688,7 @@ class IntegracaoOdoo:
             self._drenar_fila(db)
 
     def _enfileirar_vendas(self, db):
-        hj = (datetime.now() - timedelta(days=3)).strftime("%m-%d-%Y")
+        hj = (datetime.now() - timedelta(days=4)).strftime("%m-%d-%Y")
         caixas = db.query(
             "SELECT CODCAIXA FROM CAIXA_CONTROLE "
             "WHERE DATAABERTURA > ? AND CODUSUARIO = ? "
